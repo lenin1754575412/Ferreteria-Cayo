@@ -1,3 +1,8 @@
 body:has(#cayo-login-premium) .account-bar {
   display: none !important;
 }
+/* CAYO_LOGIN_ACCOUNT_V2 */
+
+body:has(#cayo-login-premium) .cayo-account-standalone {
+    display: none !important;
+}

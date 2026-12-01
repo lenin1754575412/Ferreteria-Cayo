@@ -390,3 +390,73 @@
   .visualContent, .panel { animation: none; }
   .page * { transition: none !important; }
 }
+/* CAYO_LOGIN_HEADER_PRO */
+
+.page {
+    overflow: clip;
+}
+
+.topbar {
+    min-height: 82px;
+    padding: 14px 5%;
+    background: #0c1b29;
+    border-bottom: 1px solid #263746;
+    z-index: 100;
+    overflow: visible;
+}
+
+.nav {
+    gap: 26px;
+}
+
+.nav a {
+    font-size: 14px;
+    font-weight: 600;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+.nav a:hover {
+    color: #ffc400;
+    transform: none;
+}
+
+.userLinks {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.brand strong {
+    font-weight: 800;
+}
+
+.brand small {
+    letter-spacing: 3px;
+}
+
+@media (max-width: 1000px) {
+    .nav {
+        gap: 12px;
+    }
+
+    .nav a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        padding: 14px 18px;
+        min-height: 70px;
+        gap: 12px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .brand strong {
+        font-size: 30px;
+    }
+}

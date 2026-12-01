@@ -19,13 +19,14 @@ import {
   PageHero,
 } from "@/shared/ui";
 
-export default function SubcategoryPage({
-  params,
-}: {
-  params: {
-    slug: string;
-  };
-}) {
+export default async function SubcategoryPage(
+  props: {
+    params: Promise<{
+      slug: string;
+    }>;
+  }
+) {
+  const params = await props.params;
 
   const title =
     categoryFromSlug(

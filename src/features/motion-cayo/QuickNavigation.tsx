@@ -43,7 +43,18 @@ export default function QuickNavigation() {
     return () => { document.body.style.overflow = previous; };
   }, [open]);
 
-  const navigate = (url: string) => {
+    useEffect(() => {
+    if (privatePage) return;
+
+    const openExplore = () => setOpen(true);
+
+    window.addEventListener("cayo:explore", openExplore);
+
+    return () => {
+      window.removeEventListener("cayo:explore", openExplore);
+    };
+  }, [privatePage]);
+const navigate = (url: string) => {
     router.push(url);
     setOpen(false);
     setQuery("");
@@ -54,9 +65,9 @@ export default function QuickNavigation() {
 
   return (
     <>
-      <button type="button" className="cayo-quick-trigger" onClick={() => setOpen(true)} aria-label="Abrir buscador rápido" title="Buscar (Ctrl+K)">
+      {pathname !== "/" && (<button type="button" className="cayo-quick-trigger" onClick={() => setOpen(true)} aria-label="Abrir buscador rápido" title="Buscar (Ctrl+K)">
         <Search size={17} aria-hidden="true" /><span>Explorar</span><kbd>Ctrl K</kbd>
-      </button>
+      </button>)}
       <AnimatePresence>
         {open && (
           <motion.div className="cayo-quick-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}

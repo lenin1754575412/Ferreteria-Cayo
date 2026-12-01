@@ -3,79 +3,80 @@ import type { Product } from "../data/store";
 export type CatalogSearchParams = {
   q?: string;
   categoria?: string;
-  ofertas?: string;
   marca?: string;
-  stock?: string;
   precio?: string;
   ordenar?: string;
+  stock?: string;
+  ofertas?: string;
 };
+
+export function normalize(value: unknown) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
 
 export function filterProducts(
   products: Product[],
   params: CatalogSearchParams
 ) {
-  const q = (params.q ?? "").trim().toLowerCase();
+  const words = normalize(params.q)
+    .split(/\s+/)
+    .filter(Boolean);
 
-  let result = products.filter((product) => {
-    const text =
-      `${product.name} ${product.cat} ${product.brand} ${product.description} ${product.sku}`
-        .toLowerCase();
+  const result = products.filter(product => {
+    if (product.active === false) return false;
 
-    if (q && !text.includes(q)) return false;
+    const text = normalize([
+      product.name,
+      product.cat,
+      product.brand,
+      product.description,
+      product.sku
+    ].join(" "));
 
-    if (
-      params.categoria &&
-      product.cat !== params.categoria
-    ) {
+    if (!words.every(word => text.includes(word))) {
       return false;
     }
 
     if (
+      params.categoria &&
+      normalize(product.cat) !== normalize(params.categoria)
+    ) return false;
+
+    if (
       params.marca &&
-      product.brand !== params.marca
-    ) {
+      normalize(product.brand) !== normalize(params.marca)
+    ) return false;
+
+    const price = Number(product.price);
+
+    if (params.stock === "1" && product.stock <= 0) {
       return false;
     }
 
     if (
       params.ofertas === "1" &&
-      !product.oldPrice
-    ) {
-      return false;
-    }
+      !(Number(product.oldPrice) > price)
+    ) return false;
 
-    if (
-      params.stock === "1" &&
-      product.stock <= 0
-    ) {
-      return false;
-    }
-
-    if (
-      params.precio === "0-50" &&
-      product.price >= 50
-    ) {
+    if (params.precio === "0-50" && price >= 50) {
       return false;
     }
 
     if (
       params.precio === "50-100" &&
-      !(product.price >= 50 && product.price <= 100)
-    ) {
-      return false;
-    }
+      (price < 50 || price > 100)
+    ) return false;
 
     if (
       params.precio === "100-250" &&
-      !(product.price > 100 && product.price <= 250)
-    ) {
-      return false;
-    }
+      (price <= 100 || price > 250)
+    ) return false;
 
-    if (
-      params.precio === "250+" &&
-      product.price <= 250
-    ) {
+    if (params.precio === "250+" && price <= 250) {
       return false;
     }
 
@@ -83,17 +84,15 @@ export function filterProducts(
   });
 
   if (params.ordenar === "precio-asc") {
-    result = [...result].sort((a, b) => a.price - b.price);
+    result.sort((a, b) => a.price - b.price);
   }
 
   if (params.ordenar === "precio-desc") {
-    result = [...result].sort((a, b) => b.price - a.price);
+    result.sort((a, b) => b.price - a.price);
   }
 
   if (params.ordenar === "nombre") {
-    result = [...result].sort((a, b) =>
-      a.name.localeCompare(b.name)
-    );
+    result.sort((a, b) => a.name.localeCompare(b.name, "es"));
   }
 
   return result;

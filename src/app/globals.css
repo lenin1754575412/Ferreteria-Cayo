@@ -1796,7 +1796,7 @@ body {
     box-shadow;
 }
 
-/* cada uno se anima un poquito despuÃƒÆ’Ã‚Â©s */
+/* cada uno se anima un poquito despuÃƒÆ’Ã‚©s */
 
 .benefits-wave .benefit-item:nth-child(1) {
   animation-delay: 0s !important;
@@ -1908,7 +1908,7 @@ body {
   }
 }
 
-/* check con pequeÃƒÆ’Ã‚Â±o movimiento tambiÃƒÆ’Ã‚Â©n */
+/* check con pequeÃƒÆ’Ã‚Â±o movimiento tambiÃƒÆ’Ã‚©n */
 .benefits-wave .benefit-check {
   display: inline-block;
   animation: checkLateralCayo 1.6s ease-in-out infinite !important;
@@ -4209,7 +4209,7 @@ body {
 }
 
 
-/* CATEGORÃAS */
+/* CATEGORÍAS */
 
 .cayo-cart-categories {
   padding-top: 10px;
@@ -4559,13 +4559,13 @@ body {
 
 /* ==========================================================
    FIX-MENU-MOVIL-TOUCH-CAYO
-   Productos / ConstrucciÃ³n / Pinturas por toque
+   Productos / Construcción / Pinturas por toque
 ========================================================== */
 
 @media (max-width: 760px) {
 
   /*
-    En mÃ³vil no usamos hover/focus para mostrar el menÃº.
+    En móvil no usamos hover/focus para mostrar el menú.
     La clase is-open la controla React.
   */
 
@@ -5102,4 +5102,664 @@ a[href="/registro"]:hover {
 body:has(#cayo-home-premium-v2)
 .account-bar:has(a[href="/login"]):has(a[href="/registro"]) {
     display: none !important;
+}
+/* CAYO_HEADER_ACCOUNT_V2 */
+
+body:has(.cayo-header-account) .cayo-account-standalone {
+    display: none !important;
+}
+
+.brand-head {
+    background: #0c1b29 !important;
+    color: #ffffff !important;
+}
+
+.brand-head .logo {
+    color: #ffffff !important;
+}
+
+.brand-head .logo small {
+    color: #ffc400 !important;
+}
+
+.brand-head .brand-inner {
+    min-height: 90px;
+    max-width: 1510px;
+    padding: 16px 25px;
+    gap: 22px;
+}
+
+.brand-head .search {
+    flex: 1;
+    max-width: none;
+    min-width: 160px;
+}
+
+.brand-head .search button {
+    background: #ffc400 !important;
+    color: #102030 !important;
+}
+
+.brand-head .contact-mini {
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.brand-head .contact-mini span {
+    color: #ffc400;
+}
+
+.cayo-header-account {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 100;
+}
+
+.topline {
+    background: #09141e !important;
+    font-size: 11px !important;
+    padding: 10px 15px !important;
+    color: #ffffff;
+}
+
+.nav {
+    background: #102130 !important;
+    box-shadow: none !important;
+}
+
+.nav .nav-inner {
+    max-width: 1510px;
+}
+
+@media (max-width: 1100px) {
+    .brand-head .brand-inner {
+        gap: 15px;
+    }
+
+    .brand-head .contact-mini {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .brand-head .brand-inner {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .brand-head .logo {
+        text-align: left;
+        font-size: 32px;
+    }
+
+    .brand-head .logo small {
+        font-size: 9px;
+    }
+
+    .brand-head .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .cayo-header-account {
+        margin-left: auto;
+    }
+}
+/* CAYO_DARK_MODE_V1 */
+
+.cayo-theme-toggle {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid #405264;
+    background: #172838;
+    color: #ffc400;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+    box-shadow: none;
+}
+
+.cayo-theme-toggle:hover {
+    background: #283d50;
+    border-color: #ffc400;
+}
+
+.cayo-theme-toggle:focus-visible {
+    outline: 2px solid #ffc400;
+    outline-offset: 3px;
+}
+
+html[data-cayo-theme="dark"] {
+    color-scheme: dark;
+
+    --white: #162333;
+    --dark: #e9eff6;
+    --muted: #a9b7c6;
+    --line: #334557;
+}
+
+html[data-cayo-theme="dark"] body {
+    background: #0b1420 !important;
+    color: #e9eff6 !important;
+}
+
+html[data-cayo-theme="dark"] .wrap {
+    color: #e9eff6;
+}
+
+html[data-cayo-theme="dark"] :is(
+    .cayo-card,
+    .cayo-form,
+    .admin-panel,
+    .admin-products,
+    .admin-login,
+    .filters,
+    .product,
+    .product-card,
+    .subcard,
+    .contact-card,
+    .empty
+) {
+    background: #152332 !important;
+    color: #e9eff6 !important;
+    border-color: #344557 !important;
+    box-shadow: 0 8px 22px #0002 !important;
+}
+
+html[data-cayo-theme="dark"] :is(
+    .cayo-card,
+    .cayo-form,
+    .filters,
+    .contact-card
+) :is(h1,h2,h3,h4,label,summary,p) {
+    color: #e9eff6;
+}
+
+html[data-cayo-theme="dark"] :is(
+    input,
+    select,
+    textarea
+) {
+    background-color: #0e1a28;
+    color: #eef3f8;
+    border-color: #405265;
+}
+
+html[data-cayo-theme="dark"] input::placeholder,
+html[data-cayo-theme="dark"] textarea::placeholder {
+    color: #98a9ba;
+}
+
+html[data-cayo-theme="dark"] :is(
+    .cayo-card,
+    .cayo-form
+) :is(input,select,textarea) {
+    background: #0e1a28 !important;
+    color: #eef3f8 !important;
+    border-color: #405265 !important;
+}
+
+html[data-cayo-theme="dark"] .button-row .tab-button {
+    background: #1a2b3c;
+    color: #e9eff6;
+    border: 1px solid #405265;
+    border-radius: 7px;
+}
+
+html[data-cayo-theme="dark"] .cayo-card table {
+    background: #152332;
+    color: #e9eff6;
+}
+
+html[data-cayo-theme="dark"] .cayo-card :is(th,td) {
+    border-color: #344557 !important;
+}
+
+html[data-cayo-theme="dark"] .cayo-card th {
+    background: #213446 !important;
+    color: #ffffff;
+}
+
+html[data-cayo-theme="dark"] .cayo-card tr:hover td {
+    background: #1c2e40;
+}
+
+html[data-cayo-theme="dark"] .btn,
+html[data-cayo-theme="dark"] .btn-yellow {
+    background: #ffc400;
+    border-color: #ffc400;
+    color: #101820 !important;
+}
+
+html[data-cayo-theme="dark"] .btn-dark {
+    background: #263a4d;
+    border-color: #405265;
+    color: #fff !important;
+}
+
+html[data-cayo-theme="dark"] :is(
+    .product-desc,
+    .product-cat,
+    .old-price
+) {
+    color: #afbdcb;
+}
+
+html[data-cayo-theme="dark"] .price {
+    color: #ffc400 !important;
+}
+
+html[data-cayo-theme="dark"] :is(.crumb,.benefits) {
+    background: #142332;
+    color: #e9eff6;
+    border-color: #344557;
+}
+
+html[data-cayo-theme="dark"] .form-error {
+    color: #ff9696 !important;
+}
+
+html[data-cayo-theme="dark"] .footer {
+    background: #08121d !important;
+    color: #e9eff6;
+}
+
+html[data-cayo-theme="dark"] .brand-head .search {
+    background: #142536 !important;
+    color: #ffffff;
+}
+
+html[data-cayo-theme="dark"] .brand-head .search input {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+html[data-cayo-theme="dark"] .nav-item .mega {
+    background: #152332 !important;
+    color: #ffffff !important;
+}
+
+html[data-cayo-theme="dark"] .nav-item .mega a {
+    background: #152332 !important;
+    color: #e9eff6 !important;
+    border-color: #344557 !important;
+}
+
+html[data-cayo-theme="dark"] .nav-item .mega a:hover {
+    background: #263a4d !important;
+    color: #ffc400 !important;
+}
+
+html[data-cayo-theme="dark"] .cayo-quick-dialog,
+html[data-cayo-theme="dark"] .cayo-quick-item,
+html[data-cayo-theme="dark"] .cayo-quick-footer {
+    background: #152332;
+    color: #edf2f8;
+    border-color: #344557;
+}
+
+html[data-cayo-theme="dark"] .cayo-quick-item:hover {
+    background: #263a4d;
+}
+
+html[data-cayo-theme="dark"] .cayo-quick-form input {
+    background: transparent;
+    color: #edf2f8;
+}
+
+@media (max-width: 760px) {
+    .cayo-theme-toggle {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+    }
+}
+/* CAYO_CATALOGO_COMPACTO */
+
+.cayo-catalog-heading {
+    background: #f5f7f9;
+    color: #142333;
+    padding: 22px 0 24px;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+.cayo-catalog-crumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+    font-size: 12px;
+    color: #647181;
+}
+
+.cayo-catalog-crumb a:hover {
+    color: #a97e00;
+}
+
+.cayo-catalog-label {
+    display: inline-block;
+    color: #997000;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.cayo-catalog-heading h1 {
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 750;
+    letter-spacing: -.8px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.cayo-catalog-query {
+    color: #425264;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.cayo-catalog-count {
+    font-size: 13px;
+    color: #687585;
+    margin: 10px 0 0;
+}
+
+html[data-cayo-theme="dark"] .cayo-catalog-heading {
+    background: #152332;
+    color: #edf2f8;
+    border-color: #304254;
+}
+
+html[data-cayo-theme="dark"] .cayo-catalog-label {
+    color: #ffc400;
+}
+
+html[data-cayo-theme="dark"] .cayo-catalog-query {
+    color: #dce5ef;
+}
+
+html[data-cayo-theme="dark"] .cayo-catalog-crumb,
+html[data-cayo-theme="dark"] .cayo-catalog-count {
+    color: #aebdcb;
+}
+
+.products-layout {
+    padding-top: 24px;
+}
+
+@media (max-width: 760px) {
+    .cayo-catalog-heading {
+        padding: 18px 0;
+    }
+
+    .cayo-catalog-heading h1 {
+        font-size: 24px;
+    }
+
+    .cayo-catalog-query {
+        font-size: 13px;
+    }
+
+    .products-layout {
+        padding-top: 18px;
+    }
+}
+/* CAYO_SMART_FILTERS_V1 */
+
+.cayo-smart-filters {
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.cayo-smart-filters h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    margin-bottom: 23px;
+}
+
+.cayo-smart-filters h3 svg {
+    color: #b98b00;
+}
+
+.cayo-smart-filters select {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.cayo-smart-filters option:disabled {
+    color: #89939d;
+}
+
+.cayo-filter-count {
+    padding: 13px 10px;
+    background: #f0f6ff;
+    color: #234f93;
+    border-radius: 8px;
+    margin: 18px 0 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    font-weight: 600;
+}
+
+.cayo-filter-warning {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #9c6100;
+}
+
+.cayo-smart-filters .filter-button {
+    width: 100%;
+    border-radius: 8px;
+    color: #101820 !important;
+}
+
+.cayo-smart-filters .clear-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+html[data-cayo-theme="dark"] .cayo-filter-count {
+    background: #20364c;
+    color: #b7d7ff;
+}
+
+html[data-cayo-theme="dark"] .cayo-filter-warning {
+    color: #ffcf72;
+}
+
+html[data-cayo-theme="dark"] .bottom a {
+    color: #101820 !important;
+}
+
+/* CAYO_PROMOCIONES_PRO_V1 */
+
+.cayo-promo-heading {
+    background: #f5f7f9;
+    color: #142333;
+    padding: 22px 0 20px;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+.cayo-promo-crumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #697786;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.cayo-promo-crumb a:hover {
+    color: #a07800;
+}
+
+.cayo-promo-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #997000;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+    margin-bottom: 9px;
+}
+
+.cayo-promo-heading h1 {
+    color: inherit;
+    font-size: clamp(25px, 2.6vw, 36px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+    margin: 0 0 10px;
+}
+
+.cayo-promo-description {
+    color: #647181;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cayo-promo-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-top: 1px solid #e0e5ea;
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+.cayo-promo-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #146341;
+    background: #e7f5ed;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.cayo-promo-summary a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #174dc2;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cayo-promo-content {
+    padding-top: 26px;
+    padding-bottom: 45px;
+}
+
+.cayo-promo-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.cayo-promo-title h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0;
+    letter-spacing: -.5px;
+}
+
+.cayo-promo-title span {
+    font-size: 12px;
+    color: #697786;
+}
+
+.cayo-promo-content .empty {
+    text-align: center;
+    padding: 32px 20px;
+}
+
+.cayo-promo-content .empty > svg {
+    color: #b98b00;
+    margin-bottom: 12px;
+}
+
+/* MODO OSCURO */
+
+html[data-cayo-theme="dark"] .cayo-promo-heading {
+    background: #152332;
+    color: #edf2f8;
+    border-color: #304254;
+}
+
+html[data-cayo-theme="dark"] .cayo-promo-label {
+    color: #ffc400;
+}
+
+html[data-cayo-theme="dark"] .cayo-promo-crumb,
+html[data-cayo-theme="dark"] .cayo-promo-description,
+html[data-cayo-theme="dark"] .cayo-promo-title span {
+    color: #aebdcb;
+}
+
+html[data-cayo-theme="dark"] .cayo-promo-summary {
+    border-color: #344557;
+}
+
+html[data-cayo-theme="dark"] .cayo-promo-count {
+    background: #173b32;
+    color: #85e4b4;
+}
+
+html[data-cayo-theme="dark"] .cayo-promo-summary a {
+    color: #8bb8ff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .cayo-promo-heading {
+        padding: 18px 0;
+    }
+
+    .cayo-promo-heading h1 {
+        font-size: 25px;
+    }
+
+    .cayo-promo-description {
+        font-size: 13px;
+    }
+
+    .cayo-promo-title h2 {
+        font-size: 20px;
+    }
+
+    .cayo-promo-content {
+        padding-top: 20px;
+    }
 }

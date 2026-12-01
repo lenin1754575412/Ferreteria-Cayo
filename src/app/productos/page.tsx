@@ -18,15 +18,14 @@ import {
   getCatalogProducts
 } from "@/features/catalog/server/product.repository";
 
-import {
-  PageHero
-} from "@/shared/ui";
 
-export default async function Productos({
-  searchParams
-}: {
-  searchParams: CatalogSearchParams;
-}) {
+
+export default async function Productos(
+  props: {
+    searchParams: Promise<CatalogSearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
 
   const products =
     await getCatalogProducts();
@@ -52,15 +51,45 @@ export default async function Productos({
 
       <Header />
 
-      <PageHero
-        eyebrow="CATÁLOGO CAYO"
-        title={title}
-        description={`${filtered.length} productos encontrados`}
-      />
+      <section className="cayo-catalog-heading">
+  <div className="wrap">
+
+    <div className="cayo-catalog-crumb">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <a href="/productos">Productos</a>
+    </div>
+
+    <span className="cayo-catalog-label">
+      CATÁLOGO CAYO
+    </span>
+
+    <h1>
+      {title.startsWith("Resultados para")
+        ? "Resultados de búsqueda"
+        : title}
+    </h1>
+
+    {title.startsWith("Resultados para") && (
+      <p className="cayo-catalog-query">
+        {title.replace(/^Resultados para\s*/, "")}
+      </p>
+    )}
+
+    <p className="cayo-catalog-count">
+      {filtered.length} {filtered.length === 1
+        ? "producto encontrado"
+        : "productos encontrados"}
+    </p>
+
+  </div>
+</section>
 
       <main className="wrap products-layout">
 
         <CatalogFilters
+          products={products}
+          q={searchParams.q}
           categoria={searchParams.categoria}
           marca={searchParams.marca}
           precio={searchParams.precio}

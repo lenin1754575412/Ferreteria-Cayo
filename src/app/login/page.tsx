@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountBar } from "@/features/account/ui/AccountBar";
 import { AuthForm } from "@/features/account/ui/AuthForm";
 import styles from "./login-premium.module.css";
 import "./login-accountbar.css";
@@ -23,11 +24,10 @@ export default function LoginPage() {
         </nav>
 
         <div className={styles.userLinks}>
-          <span className={styles.active}>Iniciar sesión</span>
-          <Link href="/registro" className={styles.register}>
-            Registrarme
-          </Link>
-        </div>
+    <div className="cayo-header-account">
+        <AccountBar compact />
+    </div>
+</div>
       </header>
 
       <section className={styles.layout}>

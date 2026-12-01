@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Herramientas, construcciÃ³n, pinturas, iluminaciÃ³n y ferreterÃ­a."
+    "Herramientas, construcción, pinturas, iluminación y ferretería."
 };
 
 export default function RootLayout({

@@ -1,0 +1,20 @@
+export const individualPhotos: Record<string, string> = {
+  "alicate-universal-8-pulgadas": "/productos/alicate-universal-8-pulgadas.jpg",
+  "amoladora-angular-4-1-2-pulgadas": "/productos/amoladora-angular-4-1-2-pulgadas.jpg",
+  "atornillador-inalambrico-12v": "/productos/atornillador-inalambrico-12v.jpg",
+  "casco-de-seguridad-industrial": "/productos/casco-de-seguridad-industrial.jpg",
+  "chaleco-reflectivo-de-seguridad": "/productos/chaleco-reflectivo-de-seguridad.jpg",
+  "cinta-metrica-profesional-5-m": "/productos/cinta-metrica-profesional-5-m.jpg",
+  "cinta-teflon-12-metros": "/productos/cinta-teflon-12-metros.jpg",
+  "juego-de-llaves-combinadas-12-piezas": "/productos/juego-de-llaves-combinadas-12-piezas.jpg",
+  "juego-de-tuercas-y-arandelas": "/productos/juego-de-tuercas-y-arandelas.jpg",
+  "kit-de-tarugos-y-tornillos": "/productos/kit-de-tarugos-y-tornillos.jpg",
+  "lentes-de-seguridad-transparentes": "/productos/lentes-de-seguridad-transparentes.jpg",
+  "lijadora-orbital-electrica": "/productos/lijadora-orbital-electrica.jpg",
+  "manija-metalica-para-puerta": "/productos/manija-metalica-para-puerta.jpg",
+  "martillo-de-una-16-oz": "/productos/martillo-de-una-16-oz.jpg",
+  "mascarilla-para-polvo-pack-x10": "/productos/mascarilla-para-polvo-pack-x10.jpg",
+  "set-de-destornilladores-6-piezas": "/productos/set-de-destornilladores-6-piezas.jpg",
+  "sierra-circular-7-1-4-pulgadas": "/productos/sierra-circular-7-1-4-pulgadas.jpg",
+  "taladro-percutor-13-mm": "/productos/taladro-percutor-13-mm.jpg"
+};

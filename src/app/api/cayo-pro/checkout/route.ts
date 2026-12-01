@@ -1,10 +1,11 @@
+import { trustedOrigin } from "@/server/request-security";
 import {NextRequest,NextResponse} from "next/server";
 import {getCatalogProducts} from "@/features/catalog/server/product.repository";
 export const runtime="nodejs"; export const dynamic="force-dynamic";
 type Line={id:string;quantity:number};
 export async function POST(request:NextRequest){
- const origin=request.headers.get("origin");
- if(origin && origin!==request.nextUrl.origin) return NextResponse.json({error:"Origen no permitido."},{status:403});
+ 
+ if(!trustedOrigin(request)) return NextResponse.json({error:"Origen no permitido."},{status:403});
  if(!request.headers.get("content-type")?.includes("application/json"))return NextResponse.json({error:"Se requiere JSON."},{status:415});
  const token=process.env.MP_ACCESS_TOKEN;
  const site=process.env.NEXT_PUBLIC_SITE_URL;

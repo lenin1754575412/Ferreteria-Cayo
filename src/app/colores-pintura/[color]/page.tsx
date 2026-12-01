@@ -184,11 +184,12 @@ function cambiarLuminosidad(hex: string, cantidad: number) {
   );
 }
 
-export default function ColorPage({
-  params,
-}: {
-  params: { color: string };
-}) {
+export default async function ColorPage(
+  props: {
+    params: Promise<{ color: string }>;
+  }
+) {
+  const params = await props.params;
   const color = colores[params.color];
 
   if (!color) {

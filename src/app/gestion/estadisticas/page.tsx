@@ -8,7 +8,7 @@ import {categoryImages} from "@/features/catalog";
 const money=(n:number)=>new Intl.NumberFormat("es-PE",{style:"currency",currency:"PEN"}).format(n);
 export const metadata={title:"Estadísticas de inventario | Cayo"};
 export default async function Page(){
- const user=await api.session(cookies().get("cayo_session")?.value);
+ const user=await api.session((await cookies()).get("cayo_session")?.value);
  if(!user)redirect("/login");
  if(user.role==="cliente")redirect("/cuenta");
  const products=await getCatalogProducts();

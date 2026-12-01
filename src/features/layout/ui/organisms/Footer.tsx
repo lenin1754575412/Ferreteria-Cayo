@@ -18,8 +18,8 @@ export function Footer() {
             </div>
 
             <p>
-              Herramientas, construcciÃ³n,
-              pintura y ferreterÃ­a.
+              Herramientas, construcción,
+              pintura y ferretería.
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export function Footer() {
             </h3>
 
             <Link href="/envios">
-              EnvÃ­os
+              Envíos
             </Link>
 
             <Link href="/contacto">
@@ -73,7 +73,7 @@ export function Footer() {
 
           <div>
             <h3>
-              InformaciÃ³n
+              Información
             </h3>
 
             <Link href="/preguntas-frecuentes">
@@ -85,11 +85,11 @@ export function Footer() {
             </Link>
 
             <Link href="/garantia">
-              GarantÃ­a
+              Garantía
             </Link>
 
             <Link href="/terminos">
-              TÃ©rminos
+              Términos
             </Link>
 
             <Link href="/privacidad">
@@ -104,7 +104,7 @@ export function Footer() {
         </div>
 
         <div className="footer-copy">
-          Â© 2026 FerreterÃ­a Cayo
+          © 2026 Ferretería Cayo
         </div>
 
       </footer>

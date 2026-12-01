@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="440" viewBox="0 0 600 440">
+  <rect width="600" height="440" fill="#f2f4f7"/>
+  <rect x="235" y="112" width="130" height="110" rx="15" fill="none" stroke="#9ba7b4" stroke-width="5"/>
+  <circle cx="270" cy="145" r="12" fill="#9ba7b4"/>
+  <path d="M245 208 L282 170 L307 192 L332 164 L355 208" fill="none" stroke="#9ba7b4" stroke-width="5"/>
+  <text x="300" y="272" font-family="Arial" font-size="23" text-anchor="middle" fill="#536171">Foto pendiente</text>
+  <text x="300" y="309" font-family="Arial" font-size="17" text-anchor="middle" fill="#788592">FERRETERIA CAYO</text>
+</svg>

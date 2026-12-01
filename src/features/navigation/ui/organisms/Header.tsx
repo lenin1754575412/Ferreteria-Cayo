@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountBar } from "@/features/account/ui/AccountBar";
 
 import {
   Home,
@@ -50,6 +51,10 @@ export function Header() {
           </Link>
 
           <SearchBar />
+
+          <div className="cayo-header-account">
+            <AccountBar compact />
+          </div>
 
           <Link
             className="contact-mini"

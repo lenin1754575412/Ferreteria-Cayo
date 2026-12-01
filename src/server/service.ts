@@ -1,3 +1,4 @@
+import { trustedOrigin } from './request-security';
 import * as neonAuth from './neon-auth';
 import engine from './engine.cjs';
 import { NextRequest, NextResponse } from 'next/server';
@@ -6,9 +7,9 @@ export async function userFrom(request: NextRequest) { return api.session(reques
 export async function handle(request: NextRequest, action: (user: any, body: any) => Promise<any>) {
  try {
   if (!['GET','HEAD'].includes(request.method)) {
-   const origin = request.headers.get('origin');
-   if (origin && origin !== request.nextUrl.origin) return NextResponse.json({error:'Origen no permitido.'},{status:403});
-   if (!(request.headers.get('content-type') || '').includes('application/json')) return NextResponse.json({error:'Envía JSON.'},{status:415});
+   
+   if (!trustedOrigin(request)) return NextResponse.json({error:'Origen no permitido.'},{status:403});
+   if (request.method !== 'DELETE' && !(request.headers.get('content-type') || '').includes('application/json')) return NextResponse.json({error:'Envía JSON.'},{status:415});
   }
   const user = await userFrom(request);
   const body = ['GET','HEAD','DELETE'].includes(request.method) ? {} : await request.json();
