@@ -1,0 +1,638 @@
+/* ==========================================
+   FERRETERIA CAYO
+   SISTEMA VISUAL UNIFICADO
+   ========================================== */
+
+:root {
+    --cayo-bg: #f6f8fa;
+    --cayo-surface: #ffffff;
+    --cayo-secondary: #edf1f5;
+    --cayo-text: #142333;
+    --cayo-muted: #526173;
+    --cayo-border: #dce3ea;
+    --cayo-accent: #856300;
+    --cayo-yellow: #ffc400;
+    --cayo-shadow: 0 5px 20px #14233308;
+}
+
+html[data-cayo-theme="dark"] {
+    --cayo-bg: #0b1420;
+    --cayo-surface: #152332;
+    --cayo-secondary: #101d2b;
+    --cayo-text: #f0f4f8;
+    --cayo-muted: #b7c5d4;
+    --cayo-border: #304354;
+    --cayo-accent: #ffc400;
+    --cayo-shadow: 0 5px 20px #00000018;
+}
+
+/* ==========================================
+   ENCABEZADOS COMPARTIDOS
+   ========================================== */
+
+html body .page-hero {
+    padding: 25px 0 28px;
+    min-height: 0;
+    background: var(--cayo-secondary);
+    color: var(--cayo-text);
+    border-bottom: 1px solid var(--cayo-border);
+}
+
+html body .page-hero h1 {
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -.7px;
+    color: var(--cayo-text);
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+html body .page-hero p {
+    color: var(--cayo-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 7px 0 0;
+}
+
+html body .page-hero .eyebrow {
+    background: transparent;
+    color: var(--cayo-accent);
+    padding: 0;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+}
+
+/* ==========================================
+   TARJETAS COMPARTIDAS
+   ========================================== */
+
+html body :is(
+    .info-card,
+    .shipping-card,
+    .blog-card,
+    .blog-cta,
+    .brands-pro-card,
+    .brands-pro-highlight-card,
+    .brand-box,
+    .paint-color-card,
+    .paint-tone-card,
+    .order-card,
+    .subcard
+) {
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border-color: var(--cayo-border);
+    box-shadow: var(--cayo-shadow);
+}
+
+html body :is(
+    .info-card,
+    .shipping-card,
+    .blog-card,
+    .blog-cta,
+    .brands-pro-card,
+    .brands-pro-highlight-card,
+    .order-card,
+    .subcard
+) :is(h2,h3,h4) {
+    color: var(--cayo-text);
+}
+
+html body :is(
+    .info-card,
+    .shipping-card,
+    .blog-card-body,
+    .blog-cta,
+    .brands-pro-card,
+    .brands-pro-highlight-card
+) p {
+    color: var(--cayo-muted);
+}
+
+html body :is(
+    .info-card,
+    .shipping-card,
+    .blog-card,
+    .brands-pro-card,
+    .paint-color-card,
+    .paint-tone-card,
+    .subcard
+):hover {
+    border-color: var(--cayo-yellow);
+}
+
+/* ==========================================
+   TITULOS Y TEXTOS
+   ========================================== */
+
+html body :is(
+    .info-intro,
+    .shipping-section-heading,
+    .brands-pro-section-heading,
+    .paint-intro,
+    .paint-detail-heading
+) h2 {
+    color: var(--cayo-text);
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+}
+
+html body :is(
+    .info-intro,
+    .shipping-section-heading,
+    .brands-pro-section-heading,
+    .paint-intro,
+    .paint-detail-heading,
+    .shipping-step
+) p {
+    color: var(--cayo-muted);
+    line-height: 1.75;
+}
+
+html body :is(
+    .shipping-section-heading,
+    .brands-pro-section-heading
+) > span {
+    color: var(--cayo-accent);
+}
+
+html body :is(
+    .paint-kicker,
+    .blog-category,
+    .blog-read,
+    .blog-all-link,
+    .eyebrow.dark
+) {
+    color: var(--cayo-accent);
+}
+
+html body :is(
+    .shipping-card,
+    .brands-pro-card
+) > a {
+    color: var(--cayo-accent);
+}
+
+/* ==========================================
+   BLOG
+   ========================================== */
+
+html body .blog-page {
+    padding-top: 30px;
+    padding-bottom: 35px;
+}
+
+html body .blog-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 13px;
+}
+
+html body .blog-card-image {
+    height: 215px;
+}
+
+html body .blog-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 21px;
+}
+
+html body .blog-card h2 {
+    font-size: 21px;
+    line-height: 1.35;
+}
+
+html body .blog-card-body > p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+html body .blog-date {
+    color: var(--cayo-muted) !important;
+    font-size: 12px;
+}
+
+html body .blog-read {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+/* ==========================================
+   ARTICULOS DEL BLOG
+   ========================================== */
+
+html body .blog-article {
+    background: var(--cayo-bg);
+    color: var(--cayo-text);
+}
+
+html body .blog-article-header {
+    background: var(--cayo-secondary);
+    padding: 32px 0 80px;
+    border-bottom: 1px solid var(--cayo-border);
+}
+
+html body .blog-article-header h1 {
+    color: var(--cayo-text);
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -.8px;
+}
+
+html body .blog-article-header p,
+html body .blog-article-header small {
+    color: var(--cayo-muted);
+}
+
+html body .blog-back {
+    margin-bottom: 24px;
+    color: var(--cayo-accent);
+}
+
+html body .blog-article-category {
+    color: var(--cayo-accent);
+}
+
+html body .blog-main-image {
+    height: clamp(230px, 35vw, 430px);
+    margin-top: -45px;
+    border: 4px solid var(--cayo-surface);
+    box-shadow: var(--cayo-shadow);
+}
+
+html body .blog-content {
+    max-width: 820px;
+    margin: 35px auto 45px;
+}
+
+html body .blog-content > p {
+    color: var(--cayo-text);
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+html body .blog-cta {
+    border-left: 5px solid var(--cayo-yellow);
+    margin-top: 30px;
+    padding: 25px;
+}
+
+/* ==========================================
+   ENVIOS Y RECOJO
+   ========================================== */
+
+html body .shipping-hero {
+    min-height: 0;
+}
+
+html body .shipping-hero-content {
+    padding-top: 38px;
+    padding-bottom: 45px;
+}
+
+html body .shipping-hero h1 {
+    font-size: clamp(34px, 4vw, 50px);
+    line-height: 1.12;
+}
+
+html body .shipping-hero-content > p {
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+html body .shipping-services {
+    padding-top: 38px;
+    padding-bottom: 45px;
+}
+
+html body .shipping-section-heading {
+    margin-bottom: 24px;
+}
+
+html body .shipping-card {
+    padding: 25px;
+}
+
+html body .shipping-card h3 {
+    font-size: 21px;
+}
+
+html body .shipping-number {
+    color: var(--cayo-muted);
+    opacity: .65;
+}
+
+html body .shipping-process {
+    padding: 40px 0;
+    background: var(--cayo-secondary);
+    border-top: 1px solid var(--cayo-border);
+    border-bottom: 1px solid var(--cayo-border);
+}
+
+html body .shipping-step strong {
+    color: var(--cayo-text);
+}
+
+html body .shipping-steps {
+    margin-top: 30px;
+}
+
+html body .shipping-line {
+    background: var(--cayo-border);
+}
+
+html body .shipping-info {
+    margin-top: 35px;
+    margin-bottom: 45px;
+}
+
+html body .shipping-info-main {
+    border: 1px solid var(--cayo-border);
+}
+
+html body .shipping-whatsapp {
+    background: #ffc400;
+    color: #111820;
+}
+
+html body .shipping-whatsapp span,
+html body .shipping-whatsapp strong {
+    color: #111820;
+}
+
+html body .shipping-whatsapp a {
+    color: #ffffff;
+}
+
+html body .shipping-floating-card {
+    color: #111820;
+    position: static;
+    min-width: 0;
+    margin: 0 4% 0 12px;
+    flex-shrink: 0;
+}
+
+html body .shipping-floating-card :is(strong,span) {
+    color: #111820;
+}
+
+/* ==========================================
+   MARCAS
+   ========================================== */
+
+html body .brands-pro-hero-content {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+html body .brands-pro-hero-content h1 {
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+html body .brands-pro-section {
+    padding-bottom: 40px;
+}
+
+html body .brands-pro-card h3 {
+    font-size: 23px;
+}
+
+html body .brands-pro-number {
+    color: var(--cayo-muted);
+}
+
+html[data-cayo-theme="dark"] .brands-pro-badge {
+    background: #303749;
+    color: #ffcf40;
+}
+
+/* ==========================================
+   COLORES DE PINTURA
+   ========================================== */
+
+html body .paint-page,
+html body .paint-detail-content {
+    padding-top: 30px;
+    padding-bottom: 45px;
+}
+
+html body .paint-color-info span,
+html body .paint-tone-data span {
+    color: var(--cayo-muted);
+}
+
+html body .paint-color-info strong,
+html body .paint-tone-data strong {
+    color: var(--cayo-text);
+}
+
+html body .paint-detail-heading > a,
+html body .paint-detail-heading > div > span {
+    color: var(--cayo-accent);
+}
+
+html body .paint-detail-hero {
+    min-height: 270px;
+}
+
+html body .paint-detail-hero-inner {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+html body .paint-detail-hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+}
+
+/* ==========================================
+   PEDIDOS, CUENTA Y GESTION
+   ========================================== */
+
+html[data-cayo-theme="dark"] :is(
+    .order-card,
+    .cayo-card,
+    .cayo-form,
+    .admin-panel,
+    .admin-products
+) {
+    color: var(--cayo-text);
+}
+
+html[data-cayo-theme="dark"] :is(
+    .cayo-card,
+    .cayo-form,
+    .order-card
+) :is(label,summary) {
+    color: var(--cayo-text);
+}
+
+html[data-cayo-theme="dark"] :is(
+    .cayo-card,
+    .cayo-form,
+    .order-card
+) :is(input,select,textarea) {
+    background: #0e1a28 !important;
+    color: #f0f4f8 !important;
+    border-color: var(--cayo-border) !important;
+}
+
+html body .order-history {
+    padding-top: 25px;
+    padding-bottom: 30px;
+}
+
+html body .legal-page {
+    color: var(--cayo-text);
+}
+
+html body .legal-page p {
+    color: var(--cayo-muted);
+}
+
+/* ==========================================
+   CATEGORIAS Y SUBCATEGORIAS
+   ========================================== */
+
+html body .crumb {
+    background: var(--cayo-secondary);
+    border-color: var(--cayo-border);
+    color: var(--cayo-muted);
+    padding: 12px 0;
+}
+
+html body .small-title {
+    font-size: clamp(23px, 3vw, 29px);
+    margin: 26px 0 18px;
+    color: var(--cayo-text);
+}
+
+html body .deals-head {
+    margin-top: 35px;
+}
+
+html body .subcard span {
+    color: var(--cayo-accent);
+}
+
+html body .subcard h3 {
+    color: var(--cayo-text);
+}
+
+/* ==========================================
+   NOSOTROS - COMPATIBILIDAD ANTERIOR
+   ========================================== */
+
+html body .info-page {
+    padding-top: 35px;
+    padding-bottom: 40px;
+}
+
+html body .info-intro {
+    margin-bottom: 30px;
+}
+
+html body .info-contact {
+    margin-top: 30px;
+}
+
+/* ==========================================
+   BOTONES Y PIE DE PAGINA
+   ========================================== */
+
+html body .page-hero .btn,
+html body .shipping-primary-btn,
+html body .brands-pro-btn-primary,
+html body .paint-all-button {
+    color: #111820 !important;
+    background: #ffc400;
+}
+
+html body .bottom a {
+    color: #111820 !important;
+}
+
+html body .footer {
+    margin-top: 40px;
+}
+
+html body .footer-grid {
+    padding-bottom: 65px;
+}
+
+html body :is(
+    .blog-read,
+    .blog-back,
+    .shipping-card a,
+    .subcard
+):focus-visible {
+    outline: 3px solid var(--cayo-accent);
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+    html body .shipping-floating-card {
+        display: none;
+    }
+
+    html body .blog-page .blog-card:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    html body .page-hero {
+        padding: 22px 0;
+    }
+
+    html body .blog-page {
+        padding-top: 22px;
+    }
+
+    html body .blog-article-header {
+        padding: 25px 0 65px;
+    }
+
+    html body .blog-main-image {
+        margin-top: -35px;
+    }
+
+    html body .blog-content > p {
+        font-size: 16px;
+    }
+
+    html body .shipping-hero-content {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    html body .shipping-card {
+        padding: 20px;
+    }
+
+    html body .shipping-info {
+        margin-top: 25px;
+        margin-bottom: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body :is(
+        .blog-card,
+        .shipping-card,
+        .brands-pro-card,
+        .info-card,
+        .subcard
+    ) {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* FIN DEL SISTEMA VISUAL CAYO */

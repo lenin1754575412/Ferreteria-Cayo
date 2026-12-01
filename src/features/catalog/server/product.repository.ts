@@ -46,8 +46,8 @@ export async function getCatalogProducts(): Promise<Product[]> {
       individualPhotos[photoKey(product.slug)];
 
     const images = Array.from(new Set([
-      ...customPhotos,
-      ...(individual ? [individual] : [])
+      ...(individual ? [individual] : []),
+      ...customPhotos
     ]));
 
     const image =

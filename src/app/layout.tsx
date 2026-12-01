@@ -25,6 +25,7 @@ import {
 
 import "./globals.css";
 import "./motion-cayo.css";
+import "./cayo-theme-unified.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ferreteria-cayo.vercel.app"),
