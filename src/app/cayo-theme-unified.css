@@ -4,25 +4,25 @@
    ========================================== */
 
 :root {
-    --cayo-bg: #f6f8fa;
+    --cayo-bg: #f2f2ef;
     --cayo-surface: #ffffff;
-    --cayo-secondary: #edf1f5;
-    --cayo-text: #142333;
-    --cayo-muted: #526173;
-    --cayo-border: #dce3ea;
+    --cayo-secondary: #eaeae7;
+    --cayo-text: #252525;
+    --cayo-muted: #626262;
+    --cayo-border: #deded9;
     --cayo-accent: #856300;
-    --cayo-yellow: #ffc400;
+    --cayo-yellow: #ffbe00;
     --cayo-shadow: 0 5px 20px #14233308;
 }
 
 html[data-cayo-theme="dark"] {
-    --cayo-bg: #0b1420;
-    --cayo-surface: #152332;
-    --cayo-secondary: #101d2b;
-    --cayo-text: #f0f4f8;
-    --cayo-muted: #b7c5d4;
-    --cayo-border: #304354;
-    --cayo-accent: #ffc400;
+    --cayo-bg: #191919;
+    --cayo-surface: #292929;
+    --cayo-secondary: #232323;
+    --cayo-text: #f5f5f5;
+    --cayo-muted: #c5c5c5;
+    --cayo-border: #454545;
+    --cayo-accent: #ffbe00;
     --cayo-shadow: 0 5px 20px #00000018;
 }
 
@@ -353,7 +353,7 @@ html body .shipping-info-main {
 }
 
 html body .shipping-whatsapp {
-    background: #ffc400;
+    background: #ffbe00;
     color: #111820;
 }
 
@@ -473,8 +473,8 @@ html[data-cayo-theme="dark"] :is(
     .cayo-form,
     .order-card
 ) :is(input,select,textarea) {
-    background: #0e1a28 !important;
-    color: #f0f4f8 !important;
+    background: #222222 !important;
+    color: #f5f5f5 !important;
     border-color: var(--cayo-border) !important;
 }
 
@@ -546,7 +546,7 @@ html body .shipping-primary-btn,
 html body .brands-pro-btn-primary,
 html body .paint-all-button {
     color: #111820 !important;
-    background: #ffc400;
+    background: #ffbe00;
 }
 
 html body .bottom a {

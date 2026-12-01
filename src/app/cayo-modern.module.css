@@ -1,9 +1,9 @@
 .page {
-  --navy: #0c1b29;
-  --yellow: #ffc400;
+  --navy: #202124;
+  --yellow: #ffbe00;
   min-height: 100vh;
-  background: #fafbfc;
-  color: #101b29;
+  background: #f2f2ef;
+  color: #252525;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -24,7 +24,7 @@
 }
 
 .topbar {
-  background: #09141e;
+  background: #151515;
   border-bottom: 1px solid #ffffff12;
 }
 
@@ -145,7 +145,7 @@
   width: 180px;
   padding: 12px;
   background: white;
-  color: #101b29;
+  color: #252525;
   border-radius: 8px;
   box-shadow: 0 8px 30px #0002;
   z-index: 50;
@@ -369,7 +369,7 @@
   min-height: 100px;
   padding: 12px 5px;
   border: 1px solid #e5e8ec;
-  background: #f3f5f7;
+  background: #eaeae7;
   border-radius: 12px;
   transition: background .2s, border-color .2s;
 }
@@ -620,7 +620,7 @@
 }
 
 .dots button:hover {
-    background: #ffc400;
+    background: #ffbe00;
 }
 
 .heroButton:hover {
@@ -743,7 +743,7 @@
 
 .brands .brandCard:hover {
     background: #fff7d7;
-    border-color: #ffc400;
+    border-color: #ffbe00;
 }
 
 .brandsViewport:hover .brandsTrack,
@@ -791,9 +791,9 @@
     align-items: center;
     gap: 8px;
     padding: 11px 14px;
-    background: #ffc400;
-    border: 1px solid #ffc400;
-    color: #101b29;
+    background: #ffbe00;
+    border: 1px solid #ffbe00;
+    color: #252525;
     font-size: 13px;
     font-weight: 700;
     border-radius: 9px;
@@ -822,9 +822,9 @@
 }
 
 .footerPro {
-    background: #0c1b29;
+    background: #202124;
     color: #ffffff;
-    border-top: 3px solid #ffc400;
+    border-top: 3px solid #ffbe00;
 }
 
 .footerPro * {
@@ -848,13 +848,13 @@
 }
 
 .footerLogo svg {
-    color: #ffc400;
+    color: #ffbe00;
     flex-shrink: 0;
 }
 
 .footerLogo small {
     display: block;
-    color: #ffc400;
+    color: #ffbe00;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2.5px;
@@ -886,7 +886,7 @@
 }
 
 .footerContact svg {
-    color: #ffc400;
+    color: #ffbe00;
     flex-shrink: 0;
 }
 
@@ -894,7 +894,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #ffc400;
+    color: #ffbe00;
     font-size: 13px;
     font-weight: 600;
 }
@@ -914,7 +914,7 @@
     left: 0;
     width: 35px;
     height: 2px;
-    background: #ffc400;
+    background: #ffbe00;
 }
 
 .footerColumn > a {
@@ -931,7 +931,7 @@
 
 .footerColumn > a:hover,
 .footerBottom a:hover {
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 .footerColumn .footerPhone {
@@ -941,15 +941,15 @@
 }
 
 .footerPhone svg {
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 .footerColumn .whatsapp {
     display: flex;
     justify-content: center;
-    background: #ffc400;
+    background: #ffbe00;
     color: #101820;
-    border: 1px solid #ffc400;
+    border: 1px solid #ffbe00;
     font-weight: 700;
     padding: 13px 16px;
     border-radius: 9px;
@@ -979,7 +979,7 @@
 }
 
 .footerTrust svg {
-    color: #ffc400;
+    color: #ffbe00;
     flex-shrink: 0;
 }
 
@@ -1084,55 +1084,55 @@
 /* CAYO_HOME_DARK_MODE */
 
 :global(html[data-cayo-theme="dark"]) .page {
-    background: #0b1420;
-    color: #e9eff6;
+    background: #191919;
+    color: #f5f5f5;
 }
 
 :global(html[data-cayo-theme="dark"]) .search {
-    background: #162738;
-    color: #e9eff6;
+    background: #303030;
+    color: #f5f5f5;
 }
 
 :global(html[data-cayo-theme="dark"]) .search input {
     background: transparent;
-    color: #e9eff6;
+    color: #f5f5f5;
 }
 
 :global(html[data-cayo-theme="dark"]) .benefits small {
-    color: #a9b7c6;
+    color: #bcbcbc;
 }
 
 :global(html[data-cayo-theme="dark"]) .benefits > div {
-    border-color: #344557;
+    border-color: #454545;
 }
 
 :global(html[data-cayo-theme="dark"]) .categories a {
-    background: #152332;
-    border-color: #344557;
-    color: #edf2f8;
+    background: #292929;
+    border-color: #454545;
+    color: #f5f5f5;
 }
 
 :global(html[data-cayo-theme="dark"]) .categories a:hover {
-    background: #223447;
-    border-color: #ffc400;
+    background: #383838;
+    border-color: #ffbe00;
 }
 
 :global(html[data-cayo-theme="dark"]) .categories svg {
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 :global(html[data-cayo-theme="dark"]) .product {
-    background: #152332;
-    border-color: #344557;
-    color: #e9eff6;
+    background: #292929;
+    border-color: #454545;
+    color: #f5f5f5;
 }
 
 :global(html[data-cayo-theme="dark"]) .productInfo > small {
-    color: #a9b7c6;
+    color: #bcbcbc;
 }
 
 :global(html[data-cayo-theme="dark"]) .productBottom strong {
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 :global(html[data-cayo-theme="dark"]) .sectionTitle a,
@@ -1146,44 +1146,44 @@
 }
 
 :global(html[data-cayo-theme="dark"]) .brandsHeader h2 {
-    color: #e9eff6;
+    color: #f5f5f5;
 }
 
 :global(html[data-cayo-theme="dark"]) .brandsHeader p {
-    color: #a9b7c6;
+    color: #bcbcbc;
 }
 
 :global(html[data-cayo-theme="dark"]) .brandsViewport {
-    background: #152332;
-    border-color: #344557;
+    background: #292929;
+    border-color: #454545;
 }
 
 :global(html[data-cayo-theme="dark"]) .brandsActions button {
-    background: #223447;
-    color: #e9eff6;
-    border-color: #405265;
+    background: #383838;
+    color: #f5f5f5;
+    border-color: #505050;
 }
 
 :global(html[data-cayo-theme="dark"]) .menuPanel {
     background: #162535;
-    color: #e9eff6;
-    border-color: #344557;
+    color: #f5f5f5;
+    border-color: #454545;
 }
 
 :global(html[data-cayo-theme="dark"]) .menuPanel a:hover {
-    background: #263a4d;
+    background: #383838;
 }
 
 :global(html[data-cayo-theme="dark"]) .footerPro {
-    background: #08121d;
+    background: #191919;
 }
 
 /* CAYO_FOOTER_COMPACT_START */
 
 .footerPro {
-    background: #0b1622 !important;
+    background: #202124 !important;
     color: #ffffff;
-    border-top: 3px solid #ffc400;
+    border-top: 3px solid #ffbe00;
     padding: 0 !important;
 }
 
@@ -1223,12 +1223,12 @@
 .footerLogo small {
     font-size: 11px;
     letter-spacing: 2.5px;
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 .footerCompany p,
 .footerColumn p {
-    color: #b9c4d0 !important;
+    color: #c5c5c5 !important;
     font-size: 13px;
     line-height: 1.6;
     margin: 0 0 14px;
@@ -1243,7 +1243,7 @@
 }
 
 .footerContact svg {
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 .footerColumn h3 {
@@ -1258,7 +1258,7 @@
     width: 38px;
     height: 3px;
     border-radius: 4px;
-    background: #ffc400;
+    background: #ffbe00;
 }
 
 .footerColumn > a {
@@ -1271,7 +1271,7 @@
 }
 
 .footerColumn > a:hover {
-    color: #ffc400;
+    color: #ffbe00;
 }
 
 .footerColumn:last-child {
@@ -1293,11 +1293,11 @@
     gap: 9px;
     width: 100%;
     padding: 12px 10px;
-    background: #ffc400;
+    background: #ffbe00;
     color: #101820 !important;
     font-size: 13px;
     font-weight: 750;
-    border: 1px solid #ffc400;
+    border: 1px solid #ffbe00;
     border-radius: 8px;
     margin: 14px 0 0;
     transition: background .2s ease;
@@ -1351,3 +1351,130 @@
 }
 
 /* CAYO_FOOTER_COMPACT_END */
+
+/* CAYO_INDUSTRIAL_START */
+
+.page {
+    --navy: #202124;
+    --yellow: #ffbe00;
+    background: #f2f2ef;
+    color: #252525;
+}
+
+.header {
+    background: #202124;
+}
+
+.topbar {
+    background: #151515;
+}
+
+.nav {
+    background: #292929;
+    border-top: 1px solid #ffffff18;
+    border-bottom: 2px solid #ffbe00;
+}
+
+.categories a {
+    background: #ffffff;
+    border-color: #deded9;
+    color: #252525;
+}
+
+.categories svg {
+    color: #9b7200;
+}
+
+.categories a:hover {
+    background: #fff4ca;
+    border-color: #ffbe00;
+}
+
+.product {
+    background: #ffffff;
+    border: 1px solid #deded9;
+}
+
+.productImage {
+    background: #ffffff;
+}
+
+.productInfo h3 {
+    color: #252525;
+}
+
+.productBottom strong {
+    color: #252525;
+    font-weight: 800;
+}
+
+.productBottom button {
+    background: #ffbe00;
+    color: #202124;
+}
+
+.productBottom button:hover {
+    background: #e6aa00;
+}
+
+.sectionTitle a,
+.brandsActions a {
+    color: #886500;
+}
+
+.brands .brandsViewport {
+    background: #eaeae7;
+    border-color: #deded9;
+}
+
+.footerPro {
+    background: #202124 !important;
+    border-top-color: #ffbe00;
+}
+
+/* MODO OSCURO INDUSTRIAL */
+
+:global(html[data-cayo-theme="dark"]) .page {
+    background: #191919;
+    color: #f5f5f5;
+}
+
+:global(html[data-cayo-theme="dark"]) .categories a {
+    background: #292929;
+    border-color: #454545;
+    color: #ffffff;
+}
+
+:global(html[data-cayo-theme="dark"]) .categories a:hover {
+    background: #383838;
+    border-color: #ffbe00;
+}
+
+:global(html[data-cayo-theme="dark"]) .categories svg {
+    color: #ffbe00;
+}
+
+:global(html[data-cayo-theme="dark"]) .product {
+    background: #292929;
+    border-color: #454545;
+}
+
+:global(html[data-cayo-theme="dark"]) .productInfo h3 {
+    color: #ffffff;
+}
+
+:global(html[data-cayo-theme="dark"]) .productBottom strong {
+    color: #ffcf40;
+}
+
+:global(html[data-cayo-theme="dark"]) .sectionTitle a,
+:global(html[data-cayo-theme="dark"]) .brandsActions a {
+    color: #ffcf40;
+}
+
+:global(html[data-cayo-theme="dark"]) .brands .brandsViewport {
+    background: #292929;
+    border-color: #454545;
+}
+
+/* CAYO_INDUSTRIAL_END */
