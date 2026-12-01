@@ -93,3 +93,123 @@ export async function changePassword(body:Row,actor:Row|null,targetId?:string) {
   await query('DELETE FROM sessions WHERE user_id=$1',[uid]);
   return {success:true};
 }
+
+
+/* CAYO NEON USER MANAGEMENT */
+
+function requireUserRole(actor: Row | null, roles: string[]) {
+  if (!actor) fail('Inicia sesion.', 401);
+  if (!roles.includes(actor!.role)) {
+    fail('No autorizado.', 403);
+  }
+}
+
+export async function users(actor: Row | null, search = '') {
+  requireUserRole(actor, ['admin', 'vendedor']);
+
+  const term = String(search ?? '').trim().slice(0, 200);
+
+  const rows = await query(
+    `SELECT id, names, surnames, birth_date, gender,
+            phone, email, role, employee_code
+     FROM users
+     WHERE ($1 = 'admin' OR role = 'cliente')
+       AND (
+         names || ' ' || surnames || ' ' ||
+         email || ' ' || COALESCE(employee_code, '')
+       ) ILIKE $2
+     ORDER BY names, surnames`,
+    [actor!.role, '%' + term + '%']
+  );
+
+  return rows.map(publicUser);
+}
+
+export async function updateUser(
+  body: Row,
+  actor: Row | null,
+  userId: string,
+  remove = false
+) {
+  requireUserRole(actor, ['admin']);
+
+  const id = txt(userId, 'Usuario', 1, 100);
+
+  if (id === actor!.id) {
+    fail('No puedes modificar tu propia cuenta desde este panel.');
+  }
+
+  const found = await query(
+    'SELECT * FROM users WHERE id = $1',
+    [id]
+  );
+
+  const target = found[0];
+
+  if (!target) {
+    fail('Usuario no encontrado.', 404);
+  }
+
+  if (remove) {
+    fail(
+      'Eliminacion deshabilitada hasta migrar los pedidos.',
+      409
+    );
+  }
+
+  if (body.role && body.role !== target.role) {
+    fail(
+      'Los cambios de rol requieren revision administrativa.',
+      403
+    );
+  }
+
+  const p = person(body, target.role);
+
+  try {
+    const changed = await query(
+      `WITH changed AS (
+         UPDATE users SET
+           names = $1,
+           surnames = $2,
+           birth_date = $3,
+           gender = $4,
+           phone = $5,
+           email = $6,
+           employee_code = $7
+         WHERE id = $8 AND role = $9
+         RETURNING id
+       ), revoked AS (
+         DELETE FROM sessions
+         WHERE user_id IN (SELECT id FROM changed)
+       )
+       SELECT id FROM changed`,
+      [
+        p.names,
+        p.surnames,
+        p.birthDate,
+        p.gender,
+        p.phone,
+        p.email,
+        p.employeeCode,
+        id,
+        target.role
+      ]
+    );
+
+    if (!changed.length) {
+      fail('El usuario cambio. Actualiza el panel.', 409);
+    }
+
+    return { success: true };
+
+  } catch (error: any) {
+    if (error?.code === '23505') {
+      fail('El correo o codigo de empleado ya existe.', 409);
+    }
+
+    throw error;
+  }
+}
+
+/* END CAYO NEON USER MANAGEMENT */
