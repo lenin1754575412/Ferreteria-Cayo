@@ -107,7 +107,7 @@ export default function CayoModernHome({ products, allBrands }: {
       <div className={s.header}>
         <div className={s.topbar}>
           <div className={s.topinner}>
-            <span><MapPin /> Trujillo, La Libertad</span>
+            <span><MapPin /> Leymebamba, Chachapoyas</span>
             <span><Truck /> Envíos a todo el Perú</span>
             <span><ShieldCheck /> Calidad garantizada</span>
             <span><Headphones /> Atención personalizada</span>
@@ -395,7 +395,7 @@ export default function CayoModernHome({ products, allBrands }: {
 
       <div className={s.footerContact}>
         <MapPin size={19} />
-        <span>Trujillo, La Libertad, Perú</span>
+        <span>Leymebamba, Chachapoyas, Amazonas, Perú</span>
       </div>
 
       <Link href="/nosotros" className={s.aboutLink}>
