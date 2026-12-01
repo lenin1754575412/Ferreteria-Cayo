@@ -380,7 +380,7 @@ export default function CayoModernHome({ products, allBrands }: {
 
     <div className={s.footerCompany}>
       <Link href="/" className={s.footerLogo}>
-        <House size={44} strokeWidth={1.8} />
+        <House size={42} strokeWidth={1.8} />
         <div>
           <small>FERRETERÍA</small>
           <strong>CAYO</strong>
@@ -388,31 +388,17 @@ export default function CayoModernHome({ products, allBrands }: {
       </Link>
 
       <p>
-        Herramientas, materiales y soluciones para
-        tus proyectos de construcción, reparación
-        y renovación.
+        Herramientas, materiales y soluciones para tus
+        proyectos de construcción, reparación y renovación.
       </p>
 
       <div className={s.footerContact}>
-        <MapPin size={19} />
-        <span>Leymebamba, Chachapoyas, Amazonas, Perú</span>
+        <MapPin size={23} />
+        <span>
+          Leymebamba, Chachapoyas,<br />
+          Amazonas, Perú
+        </span>
       </div>
-
-      <Link href="/nosotros" className={s.aboutLink}>
-        Conoce nuestra empresa <ArrowRight size={16} />
-      </Link>
-    </div>
-
-    <div className={s.footerColumn}>
-      <h3>Explora nuestra tienda</h3>
-
-      <Link href="/productos">Todos los productos</Link>
-      <Link href="/herramientas">Herramientas</Link>
-      <Link href="/marcas">Nuestras marcas</Link>
-      <Link href="/ofertas">Ofertas especiales</Link>
-      <Link href="/promociones">Promociones</Link>
-      <Link href="/blog">Blog y novedades</Link>
-      <Link href="/cotizaciones">Solicitar cotización</Link>
     </div>
 
     <div className={s.footerColumn}>
@@ -428,10 +414,23 @@ export default function CayoModernHome({ products, allBrands }: {
     </div>
 
     <div className={s.footerColumn}>
+      <h3>Explora nuestra tienda</h3>
+
+      <Link href="/productos">Todos los productos</Link>
+      <Link href="/herramientas">Herramientas</Link>
+      <Link href="/marcas">Nuestras marcas</Link>
+      <Link href="/ofertas">Ofertas especiales</Link>
+      <Link href="/promociones">Promociones</Link>
+      <Link href="/blog">Blog y novedades</Link>
+      <Link href="/cotizaciones">Solicitar cotización</Link>
+    </div>
+
+    <div className={s.footerColumn}>
       <h3>Contáctanos</h3>
 
       <a href="tel:+51992110555" className={s.footerPhone}>
-        <Phone size={21} /> 992 110 555
+        <Phone size={24} />
+        992 110 555
       </a>
 
       <p>
@@ -445,64 +444,17 @@ export default function CayoModernHome({ products, allBrands }: {
         rel="noopener noreferrer"
         className={s.whatsapp}
       >
-        <Headphones size={19} />
+        <svg
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-2.7.7.7-2.6-.3-.5A8 8 0 1 1 12 20zm4.4-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.2.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3 0-.4.1-.5l.5-.6c.1-.2.2-.3.1-.5L9.8 8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.2.2 1.8 2.8 4.4 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-1-.5z"/>
+        </svg>
         Consultar por WhatsApp
       </a>
-
-      <Link href="/contacto">
-        Más información de contacto
-      </Link>
-    </div>
-
-  </div>
-
-  <div className={s.footerTrust}>
-
-    <Link href="/privacidad">
-      <ShieldCheck size={25} />
-      <div>
-        <strong>Seguridad y privacidad</strong>
-        <small>Protección de tus datos</small>
-      </div>
-    </Link>
-
-    <Link href="/envios">
-      <Truck size={25} />
-      <div>
-        <strong>Envíos a todo el Perú</strong>
-        <small>Consulta nuestra cobertura</small>
-      </div>
-    </Link>
-
-    <Link href="/medios-de-pago">
-      <ShoppingCart size={25} />
-      <div>
-        <strong>Medios de pago</strong>
-        <small>Consulta las opciones disponibles</small>
-      </div>
-    </Link>
-
-    <Link href="/garantia">
-      <Award size={25} />
-      <div>
-        <strong>Garantía de productos</strong>
-        <small>Conoce nuestras condiciones</small>
-      </div>
-    </Link>
-
-  </div>
-
-  <div className={s.footerBottom}>
-
-    <p>
-      © {new Date().getFullYear()} Ferretería Cayo.
-      Todos los derechos reservados.
-    </p>
-
-    <div>
-      <Link href="/terminos">Términos y condiciones</Link>
-      <Link href="/privacidad">Privacidad</Link>
-      <Link href="/garantia">Garantía</Link>
     </div>
 
   </div>

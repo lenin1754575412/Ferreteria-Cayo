@@ -1177,3 +1177,177 @@
 :global(html[data-cayo-theme="dark"]) .footerPro {
     background: #08121d;
 }
+
+/* CAYO_FOOTER_COMPACT_START */
+
+.footerPro {
+    background: #0b1622 !important;
+    color: #ffffff;
+    border-top: 3px solid #ffc400;
+    padding: 0 !important;
+}
+
+.footerGrid {
+    width: min(1450px, 92%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1.15fr;
+    align-items: start;
+    gap: 28px;
+    padding: 28px 0 !important;
+}
+
+.footerCompany,
+.footerColumn {
+    min-width: 0;
+    grid-column: auto;
+}
+
+.footerCompany {
+    border-right: 1px solid #ffffff20;
+    padding-right: 24px;
+}
+
+.footerLogo {
+    gap: 10px;
+    margin-bottom: 15px;
+    text-decoration: none;
+}
+
+.footerLogo strong {
+    font-size: 34px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.footerLogo small {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: #ffc400;
+}
+
+.footerCompany p,
+.footerColumn p {
+    color: #b9c4d0 !important;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.footerContact {
+    align-items: center;
+    color: #dce4ec;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 15px 0 0;
+}
+
+.footerContact svg {
+    color: #ffc400;
+}
+
+.footerColumn h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff !important;
+    margin: 0 0 13px;
+    padding-bottom: 11px;
+}
+
+.footerColumn h3::after {
+    width: 38px;
+    height: 3px;
+    border-radius: 4px;
+    background: #ffc400;
+}
+
+.footerColumn > a {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+    color: #d0d9e3;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footerColumn > a:hover {
+    color: #ffc400;
+}
+
+.footerColumn:last-child {
+    border-left: 1px solid #ffffff20;
+    padding-left: 24px;
+}
+
+.footerColumn .footerPhone {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.footerColumn .whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 12px 10px;
+    background: #ffc400;
+    color: #101820 !important;
+    font-size: 13px;
+    font-weight: 750;
+    border: 1px solid #ffc400;
+    border-radius: 8px;
+    margin: 14px 0 0;
+    transition: background .2s ease;
+}
+
+.footerColumn .whatsapp:hover {
+    background: #ffda45;
+}
+
+.footerTrust,
+.footerBottom {
+    display: none !important;
+}
+
+@media (max-width: 1050px) {
+    .footerGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .footerCompany,
+    .footerColumn:last-child {
+        border: none;
+        padding: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .footerGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        padding: 24px 0 !important;
+    }
+
+    .footerCompany,
+    .footerColumn:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .footerColumn h3 {
+        font-size: 14px;
+    }
+
+    .footerColumn > a {
+        font-size: 12px;
+    }
+
+    .footerColumn .whatsapp {
+        max-width: 100%;
+    }
+}
+
+/* CAYO_FOOTER_COMPACT_END */
