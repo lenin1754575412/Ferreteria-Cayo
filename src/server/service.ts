@@ -1,3 +1,4 @@
+import * as neonCatalog from './neon-catalog';
 import { trustedOrigin } from './request-security';
 import * as neonAuth from './neon-auth';
 import engine from './engine.cjs';
@@ -10,11 +11,7 @@ const unavailable = async (..._args: any[]) => {
 const cloudApi = {
  ...(engine as any),
  ...neonAuth,
- products: async (includeInactive = false) => {
-  const {products} = await import('@/features/catalog/data/store');
-  return products.filter(p => includeInactive || p.active !== false)
-    .slice().sort((a,b) => a.name.localeCompare(b.name,'es'));
- },
+ products: neonCatalog.products,
  database: unavailable,
  saveProduct: unavailable,
  orders: unavailable,
