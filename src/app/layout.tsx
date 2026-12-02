@@ -1,3 +1,4 @@
+import CayoChat from "@/features/assistant/CayoChat";
 import "./cayo-animaciones.css";
 import MotionEngine from "@/features/motion-cayo/MotionEngine";
 import QuickNavigation from "@/features/motion-cayo/QuickNavigation";
@@ -63,7 +64,7 @@ export default function RootLayout({
         
 
               <CookieBanner />
-              </body>
+              <CayoChat /></body>
     </html>
   );
 }

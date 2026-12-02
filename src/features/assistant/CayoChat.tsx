@@ -1,0 +1,150 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { Bot, X, Send, MessageCircle, Loader2 } from "lucide-react";
+import styles from "./CayoChat.module.css";
+
+type Message = {
+  role: "user" | "assistant";
+  text: string;
+};
+
+export default function CayoChat() {
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const bottom = useRef<HTMLDivElement>(null);
+
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      role: "assistant",
+      text: "¡Hola! Soy Cayo IA. Te ayudo a encontrar herramientas y materiales para tus proyectos. ¿En qué puedo ayudarte?"
+    }
+  ]);
+
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [messages, loading, open]);
+
+  async function send(value: string) {
+    const message = value.trim();
+    if (!message || loading) return;
+
+    setInput("");
+    setLoading(true);
+    setMessages(prev => [...prev, { role: "user", text: message }]);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+
+      const data = await response.json();
+
+      setMessages(prev => [
+        ...prev,
+        {
+          role: "assistant",
+          text: data.answer || data.error || "Intenta nuevamente."
+        }
+      ]);
+    } catch {
+      setMessages(prev => [
+        ...prev,
+        { role: "assistant", text: "No hay conexión. Intenta nuevamente." }
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className={styles.root}>
+      {open && (
+        <section className={styles.panel} aria-label="Asistente Cayo IA">
+          <header className={styles.header}>
+            <div className={styles.avatar}><Bot size={25} /></div>
+            <div className={styles.heading}>
+              <strong>Cayo IA</strong>
+              <small>Asistente inteligente</small>
+            </div>
+            <button type="button" aria-label="Cerrar asistente" onClick={() => setOpen(false)}>
+              <X size={22} />
+            </button>
+          </header>
+
+          <div className={styles.messages} aria-live="polite">
+            <div className={styles.date}>FERRETERÍA CAYO</div>
+
+            {messages.map((message, index) => (
+              <div
+                key={index}
+                className={message.role === "user" ? styles.user : styles.assistant}
+              >
+                {message.text}
+              </div>
+            ))}
+
+            {messages.length === 1 && (
+              <div className={styles.suggestions}>
+                {[
+                  "¿Qué taladro me recomiendas?",
+                  "¿Qué materiales necesito para construir?",
+                  "¿Dónde están ubicados?",
+                  "¿Realizan envíos?"
+                ].map(question => (
+                  <button key={question} onClick={() => send(question)}>
+                    {question}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {loading && (
+              <div className={styles.assistant}>
+                <Loader2 size={17} className={styles.spin} /> Pensando...
+              </div>
+            )}
+
+            <div ref={bottom} />
+          </div>
+
+          <form className={styles.form} onSubmit={e => {
+            e.preventDefault();
+            send(input);
+          }}>
+            <input
+              aria-label="Tu pregunta"
+              placeholder="Escribe tu pregunta..."
+              value={input}
+              maxLength={700}
+              onChange={e => setInput(e.target.value)}
+            />
+            <button type="submit" aria-label="Enviar" disabled={loading || !input.trim()}>
+              <Send size={19} />
+            </button>
+          </form>
+
+          <div className={styles.footer}>
+            <a href="https://wa.me/51992110555" target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={13} /> Atención humana
+            </a>
+            <span>Asistencia con IA</span>
+          </div>
+        </section>
+      )}
+
+      <button
+        className={styles.launcher}
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Cerrar Cayo IA" : "Abrir Cayo IA"}
+        aria-expanded={open}
+      >
+        {open ? <X size={23} /> : <Bot size={25} />}
+        <span>{open ? "Cerrar" : "Cayo IA"}</span>
+      </button>
+    </div>
+  );
+}
