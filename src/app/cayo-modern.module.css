@@ -1601,3 +1601,77 @@
 }
 
 /* CAYO_MOBILE_PRO_END */
+
+/* CAYO_TOPBAR_PRO_START */
+
+.topbar {
+    background: #ffbe00 !important;
+    color: #202124 !important;
+    border-bottom: none;
+}
+
+.topinner {
+    max-width: 1510px;
+    margin: 0 auto;
+    padding: 8px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.topinner > span:nth-child(n+2) {
+    display: none !important;
+}
+
+.topinner > span,
+.topinner > a {
+    color: #202124 !important;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+    gap: 7px;
+    text-decoration: none;
+}
+
+.topinner svg {
+    color: #202124 !important;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.topinner > a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+    .topinner {
+        padding: 7px 12px;
+        gap: 8px;
+    }
+
+    .topinner > span,
+    .topinner > a {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .topinner > span {
+        white-space: normal;
+        min-width: 0;
+    }
+
+    .topinner > a {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .topinner svg {
+        width: 13px;
+        height: 13px;
+    }
+}
+
+/* CAYO_TOPBAR_PRO_END */
