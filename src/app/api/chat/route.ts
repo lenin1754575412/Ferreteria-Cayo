@@ -1,6 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { quotaStatus, consumeQuota } from "@/server/cayo-ai-quota";
+
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET(req: NextRequest) {
+  try {
+    const quota = await quotaStatus(req);
+
+    return NextResponse.json(quota, {
+      headers: { "Cache-Control": "private, no-store" }
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "No se pudo consultar el limite." },
+      { status: 503 }
+    );
+  }
+}
 
 const limits = new Map<string, { count: number; until: number }>();
 
@@ -51,6 +69,19 @@ export async function POST(req: NextRequest) {
         { error: "El asistente esta pendiente de configuracion." },
         { status: 503 }
       );
+    }
+
+    const quota = await consumeQuota(req);
+
+    if (!quota.allowed) {
+      return NextResponse.json({
+        code: quota.signedIn ? "DAILY_LIMIT" : "LOGIN_REQUIRED",
+        error: quota.signedIn
+          ? "Alcanzaste tu limite de consultas. Intenta cuando se renueve."
+          : "Inicia sesion o crea una cuenta para continuar."
+      }, {
+        status: quota.signedIn ? 429 : 401
+      });
     }
 
     const response = await fetch(

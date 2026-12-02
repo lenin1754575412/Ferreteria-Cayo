@@ -4,6 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import { Bot, X, Send, MessageCircle, Loader2 } from "lucide-react";
 import styles from "./CayoChat.module.css";
 
+type Quota = {
+  signedIn: boolean;
+  limit: number;
+  used: number;
+  remaining: number;
+};
+
 type Message = {
   role: "user" | "assistant";
   text: string;
@@ -14,6 +21,34 @@ export default function CayoChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
+
+  const [quota, setQuota] = useState<Quota | null>(null);
+  const [quotaError, setQuotaError] = useState(false);
+
+  async function refreshQuota() {
+    try {
+      const res = await fetch("/api/chat", {
+        cache: "no-store",
+        credentials: "same-origin"
+      });
+
+      if (!res.ok) throw new Error("Quota unavailable");
+
+      setQuota(await res.json());
+      setQuotaError(false);
+    } catch {
+      setQuota(null);
+      setQuotaError(true);
+    }
+  }
+
+  useEffect(() => {
+    if (open) {
+      setQuota(null);
+      setQuotaError(false);
+      void refreshQuota();
+    }
+  }, [open]);
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -28,7 +63,7 @@ export default function CayoChat() {
 
   async function send(value: string) {
     const message = value.trim();
-    if (!message || loading) return;
+    if (!message || loading || !quota || quota.remaining <= 0) return;
 
     setInput("");
     setLoading(true);
@@ -56,6 +91,7 @@ export default function CayoChat() {
         { role: "assistant", text: "No hay conexión. Intenta nuevamente." }
       ]);
     } finally {
+      await refreshQuota();
       setLoading(false);
     }
   }
@@ -75,6 +111,31 @@ export default function CayoChat() {
             </button>
           </header>
 
+          <div className={styles.quotaBar}>
+            {quota ? (
+              <>
+                <div className={styles.quotaLabel}>
+                  <span>
+                    {quota.signedIn ? "Consultas de tu cuenta" : "Consultas gratuitas"}
+                  </span>
+                  <strong>{quota.limit - quota.remaining} de {quota.limit}</strong>
+                </div>
+                <div className={styles.quotaTrack}>
+                  <div style={{
+                    width: `${Math.min(100, 100 * (quota.limit - quota.remaining) / quota.limit)}%`
+                  }} />
+                </div>
+                <small>{quota.remaining} consultas disponibles</small>
+              </>
+            ) : quotaError ? (
+              <button type="button" onClick={() => void refreshQuota()}>
+                Reintentar conexion
+              </button>
+            ) : (
+              <small>Comprobando consultas disponibles...</small>
+            )}
+          </div>
+
           <div className={styles.messages} aria-live="polite">
             <div className={styles.date}>FERRETERÍA CAYO</div>
 
@@ -87,7 +148,7 @@ export default function CayoChat() {
               </div>
             ))}
 
-            {messages.length === 1 && (
+            {messages.length === 1 && quota && quota.remaining > 0 && (
               <div className={styles.suggestions}>
                 {[
                   "¿Qué taladro me recomiendas?",
@@ -111,6 +172,28 @@ export default function CayoChat() {
             <div ref={bottom} />
           </div>
 
+          {quota && quota.remaining === 0 ? (
+            <div className={styles.loginGate}>
+              <strong>
+                {quota.signedIn ? "Limite diario alcanzado" : "¡Sigamos conversando!"}
+              </strong>
+              <p>
+                {quota.signedIn
+                  ? "Podras continuar cuando se renueven tus consultas."
+                  : "Has utilizado tus consultas gratuitas. Inicia sesion o crea una cuenta para continuar."}
+              </p>
+              {!quota.signedIn && (
+                <>
+                  <a className={styles.loginButton} href="/login">
+                    Iniciar sesion
+                  </a>
+                  <a className={styles.registerButton} href="/registro">
+                    Crear cuenta gratis
+                  </a>
+                </>
+              )}
+            </div>
+          ) : (
           <form className={styles.form} onSubmit={e => {
             e.preventDefault();
             send(input);
@@ -120,12 +203,14 @@ export default function CayoChat() {
               placeholder="Escribe tu pregunta..."
               value={input}
               maxLength={700}
+              disabled={!quota || loading}
               onChange={e => setInput(e.target.value)}
             />
-            <button type="submit" aria-label="Enviar" disabled={loading || !input.trim()}>
+            <button type="submit" aria-label="Enviar" disabled={loading || !quota || quota.remaining <= 0 || !input.trim()}>
               <Send size={19} />
             </button>
           </form>
+          )}
 
           <div className={styles.footer}>
             <a href="https://wa.me/51992110555" target="_blank" rel="noopener noreferrer">
