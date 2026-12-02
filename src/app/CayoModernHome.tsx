@@ -410,6 +410,7 @@ export default function CayoModernHome({ products, allBrands }: {
       <Link href="/medios-de-pago">Medios de pago</Link>
       <Link href="/preguntas-frecuentes">Preguntas frecuentes</Link>
       <Link href="/cambios-devoluciones">Cambios y devoluciones</Link>
+      <Link href="/privacidad#cookies">Privacidad y cookies</Link>
       <Link href="/garantia">Garantía de productos</Link>
     </div>
 

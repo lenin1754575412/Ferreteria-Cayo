@@ -11,9 +11,7 @@ import type {
   ReactNode
 } from "react";
 
-import {
-  Analytics
-} from "@vercel/analytics/react";
+
 
 import {
   CartProvider
@@ -62,7 +60,7 @@ export default function RootLayout({
 
         </CartProvider>
 
-        <Analytics />
+        
 
               <CookieBanner />
               </body>

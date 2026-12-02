@@ -1,280 +1,299 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
+import { Cookie, ShieldCheck } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
+import Link from "next/link";
+
+const KEY = "cayo-cookie-consent-v2";
+
+type Consent = "accepted" | "rejected";
+
+export function CookieSettingsButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        window.dispatchEvent(new Event("cayo-cookie-settings"));
+      }}
+      style={{
+        background: "#ffbe00",
+        color: "#202124",
+        padding: "12px 20px",
+        border: 0,
+        borderRadius: 9,
+        fontWeight: 700,
+        cursor: "pointer"
+      }}
+    >
+      Configurar cookies
+    </button>
+  );
+}
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const [consent, setConsent] = useState<Consent | null>(null);
 
   useEffect(() => {
-    const aceptado = localStorage.getItem("cookies-aceptadas");
+    let saved: string | null = null;
 
-    if (!aceptado) {
-      setTimeout(() => {
-        setVisible(true);
-      }, 500);
+    try {
+      saved = localStorage.getItem(KEY);
+    } catch {}
+
+    if (saved === "accepted" || saved === "rejected") {
+      setConsent(saved);
+    } else {
+      setVisible(true);
     }
-  }, []);
 
-  const aceptarTodo = () => {
-    localStorage.setItem("cookies-aceptadas", "true");
-    localStorage.setItem(
-      "cookies-fecha",
-      new Date().toISOString()
+    const openSettings = () => setVisible(true);
+
+    window.addEventListener(
+      "cayo-cookie-settings",
+      openSettings
     );
 
-    setVisible(false);
-  };
+    return () => {
+      window.removeEventListener(
+        "cayo-cookie-settings",
+        openSettings
+      );
+    };
+  }, []);
 
-  if (!visible) return null;
+  function choose(value: Consent) {
+    let persisted = false;
+
+    try {
+      localStorage.setItem(KEY, value);
+      persisted = true;
+    } catch {}
+
+    const revoke =
+      consent === "accepted" && value === "rejected";
+
+    setConsent(value);
+    setVisible(false);
+
+    if (revoke && persisted) {
+      window.location.reload();
+    }
+  }
 
   return (
     <>
-      <div className="cookie-overlay" />
+      {consent === "accepted" && (
+        <Analytics
+          beforeSend={(event) => {
+            try {
+              if (localStorage.getItem(KEY) === "rejected") {
+                return null;
+              }
+            } catch {}
+            return event;
+          }}
+        />
+      )}
 
-      <div className="cookie-container">
-        <div className="cookie-card">
-
-          <div className="cookie-icon">
-            🍪
+      {visible && (
+        <section
+          className="consent"
+          aria-label="Preferencias de cookies"
+        >
+          <div className="symbol">
+            <Cookie size={29} />
           </div>
 
-          <div className="cookie-info">
-            <span className="cookie-tag">
+          <div className="information">
+            <div className="eyebrow">
+              <ShieldCheck size={14} />
               PRIVACIDAD Y COOKIES
-            </span>
+            </div>
 
-            <h2>Usamos cookies</h2>
+            <h2>Tu privacidad nos importa</h2>
 
             <p>
-              En <strong>Ferretería Cayo</strong> utilizamos cookies
-              para ofrecerte una mejor experiencia, recordar tus
-              preferencias y mejorar el funcionamiento de nuestra tienda.
+              Utilizamos almacenamiento necesario para
+              el carrito, las sesiones y el funcionamiento
+              de nuestra tienda. Puedes aceptar o rechazar
+              las tecnologias de analisis opcionales.
             </p>
 
-            <small>
-              Al seleccionar “Aceptar todo”, aceptas el uso de cookies
-              en nuestro sitio web.
-            </small>
+            <Link href="/privacidad">
+              Politica de privacidad
+            </Link>
           </div>
 
-          <button
-            onClick={aceptarTodo}
-            className="cookie-button"
-          >
-            Aceptar todo
-            <span>✓</span>
-          </button>
+          <div className="actions">
+            <button
+              type="button"
+              className="reject"
+              onClick={() => choose("rejected")}
+            >
+              Rechazar opcionales
+            </button>
 
-        </div>
-      </div>
+            <button
+              type="button"
+              className="accept"
+              onClick={() => choose("accepted")}
+            >
+              Aceptar todo
+            </button>
+          </div>
+        </section>
+      )}
 
       <style jsx>{`
-
-        .cookie-overlay {
+        .consent {
           position: fixed;
-          inset: 0;
-          background: rgba(0,0,0,0.18);
-          z-index: 9998;
-          animation: fadeIn .3s ease;
-        }
-
-        .cookie-container {
-          position: fixed;
-          bottom: 22px;
-          left: 0;
-          right: 0;
+          bottom: max(18px, env(safe-area-inset-bottom));
+          left: 50%;
+          transform: translateX(-50%);
           z-index: 9999;
-          padding: 0 18px;
-          animation: cookieUp .45s ease;
-        }
-
-        .cookie-card {
-          width: 100%;
-          max-width: 1050px;
-          margin: auto;
-
-          background:
-            linear-gradient(
-              135deg,
-              rgba(255,255,255,0.99),
-              rgba(250,250,250,0.98)
-            );
-
-          border: 1px solid rgba(0,0,0,0.08);
-          border-radius: 20px;
-
-          box-shadow:
-            0 25px 70px rgba(0,0,0,0.20),
-            0 4px 15px rgba(0,0,0,0.08);
-
-          padding: 22px 24px;
-
+          width: calc(100% - 32px);
+          max-width: 1080px;
+          box-sizing: border-box;
+          background: #202124;
+          color: #ffffff;
+          border: 1px solid #4c4c4c;
+          border-top: 3px solid #ffbe00;
+          border-radius: 14px;
+          padding: 22px;
           display: flex;
           align-items: center;
-          gap: 18px;
+          gap: 20px;
+          box-shadow: 0 15px 50px rgba(0,0,0,.3);
         }
 
-        .cookie-icon {
-          width: 58px;
-          height: 58px;
-          min-width: 58px;
-
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          font-size: 30px;
-
-          border-radius: 16px;
-
-          background:
-            linear-gradient(
-              135deg,
-              #fff1df,
-              #ffe0bd
-            );
-
-          border: 1px solid #ffd2a2;
+        .symbol {
+          display: grid;
+          place-items: center;
+          width: 54px;
+          height: 54px;
+          flex-shrink: 0;
+          border-radius: 12px;
+          background: #ffbe00;
+          color: #202124;
         }
 
-        .cookie-info {
+        .information {
           flex: 1;
+          min-width: 0;
         }
 
-        .cookie-tag {
+        .eyebrow {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          color: #ffbe00;
           font-size: 10px;
           font-weight: 800;
-          letter-spacing: 1.5px;
-          color: #ea580c;
+          letter-spacing: 1px;
         }
 
-        .cookie-info h2 {
-          margin: 3px 0 6px;
-
-          color: #111827;
-
-          font-size: 21px;
-          font-weight: 800;
+        .information h2 {
+          color: #ffffff !important;
+          font-size: 20px;
+          line-height: 1.3;
+          margin: 5px 0 8px;
         }
 
-        .cookie-info p {
-          margin: 0;
-
-          color: #5f6875;
-
-          font-size: 13.5px;
-          line-height: 1.6;
-        }
-
-        .cookie-info small {
-          display: block;
-
-          margin-top: 5px;
-
-          color: #9ca3af;
-
-          font-size: 11px;
-        }
-
-        .cookie-button {
-          border: none;
-
-          min-width: 155px;
-
-          padding: 14px 20px;
-
-          border-radius: 12px;
-
-          color: white;
-
-          background:
-            linear-gradient(
-              135deg,
-              #f97316,
-              #ea580c
-            );
-
+        .information p {
+          color: #dedede !important;
           font-size: 13px;
-          font-weight: 800;
+          line-height: 1.6;
+          margin: 0 0 7px;
+        }
 
+        .information :global(a) {
+          color: #ffbe00 !important;
+          font-size: 12px;
+          text-decoration: underline;
+        }
+
+        .actions {
+          display: flex;
+          gap: 10px;
+        }
+
+        .actions button {
+          min-height: 44px;
+          padding: 12px 16px;
+          border-radius: 8px;
+          font-size: 13px;
+          font-weight: 700;
           cursor: pointer;
-
-          box-shadow:
-            0 10px 25px rgba(234,88,12,0.28);
-
-          transition:
-            transform .2s ease,
-            box-shadow .2s ease;
+          white-space: nowrap;
         }
 
-        .cookie-button:hover {
-          transform: translateY(-2px);
-
-          box-shadow:
-            0 14px 30px rgba(234,88,12,0.38);
+        .reject {
+          background: transparent !important;
+          color: #ffffff !important;
+          border: 1px solid #888888;
         }
 
-        .cookie-button span {
-          margin-left: 7px;
+        .accept {
+          background: #ffbe00 !important;
+          color: #202124 !important;
+          border: 1px solid #ffbe00;
         }
 
-        @keyframes cookieUp {
-          from {
-            opacity: 0;
-            transform: translateY(35px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+        .actions button:hover {
+          filter: brightness(.92);
         }
 
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-
-          to {
-            opacity: 1;
-          }
+        .actions button:focus-visible {
+          outline: 2px solid #ffffff;
+          outline-offset: 3px;
         }
 
-        @media(max-width:700px) {
-
-          .cookie-container {
-            bottom: 10px;
-            padding: 0 10px;
+        @media (max-width: 800px) {
+          .consent {
+            flex-wrap: wrap;
+            gap: 12px;
           }
 
-          .cookie-card {
-            flex-direction: column;
-            align-items: stretch;
-
-            padding: 19px;
-
-            gap: 13px;
-
-            border-radius: 18px;
-          }
-
-          .cookie-icon {
-            width: 48px;
-            height: 48px;
-            min-width: 48px;
-
-            font-size: 25px;
-          }
-
-          .cookie-info h2 {
-            font-size: 19px;
-          }
-
-          .cookie-button {
+          .actions {
             width: 100%;
           }
+
+          .actions button {
+            flex: 1;
+          }
         }
 
+        @media (max-width: 480px) {
+          .consent {
+            width: calc(100% - 20px);
+            bottom: max(10px, env(safe-area-inset-bottom));
+            padding: 16px;
+            gap: 12px;
+            max-height: 85vh;
+            overflow-y: auto;
+          }
+
+          .symbol {
+            width: 40px;
+            height: 40px;
+          }
+
+          .information h2 {
+            font-size: 17px;
+          }
+
+          .information p {
+            font-size: 12px;
+          }
+
+          .actions button {
+            padding: 11px 7px;
+            font-size: 11px;
+            white-space: normal;
+          }
+        }
       `}</style>
     </>
   );
