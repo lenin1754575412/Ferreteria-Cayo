@@ -13,6 +13,8 @@
     "photos:sync": "node scripts/sync-product-photos.cjs"
   },
   "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
     "@neondatabase/serverless": "^1.2.1",
     "@vercel/analytics": "^1.6.1",
     "@vercel/blob": "2.4.0",
