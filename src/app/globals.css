@@ -6099,3 +6099,304 @@ html[data-cayo-theme="dark"] .cayo-promo-summary a {
         color: #ffc400 !important;
     }
 }
+
+
+/* CAYO LOCATION LINK */
+
+.cayo-location-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 24px auto;
+    padding: 13px 20px;
+    box-sizing: border-box;
+    background: #ffc400;
+    color: #171717 !important;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: transform .2s, opacity .2s;
+}
+
+.cayo-location-link svg {
+    flex-shrink: 0;
+}
+
+.cayo-location-link:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+@media (max-width: 768px) {
+    .cayo-location-link {
+        width: 100%;
+        max-width: 100%;
+        min-height: 48px;
+        margin: 16px auto;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cayo-location-link {
+        transition: none;
+    }
+}
+
+
+/* CAYO LOCATION BUTTON V2 */
+.cayo-location-link {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 12px 0 0 !important;
+    background: transparent !important;
+    border: 1px solid #ffc400;
+    color: #ffc400 !important;
+    min-height: 46px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.cayo-location-link:hover {
+    background: #ffc400 !important;
+    color: #171717 !important;
+}
+
+html[data-cayo-theme="light"] .cayo-location-link {
+    color: #805b00 !important;
+}
+
+
+/* CAYO MOBILE FOOTER FINAL V4 */
+
+@media (max-width: 768px) {
+
+    body {
+        padding-bottom: 0 !important;
+    }
+
+    .cayo-mobile-footer {
+        margin-bottom: 0 !important;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+        background: #202124 !important;
+        border-bottom: 0 !important;
+    }
+
+    .cm-copyright {
+        margin-bottom: 0 !important;
+        padding-bottom: 8px !important;
+    }
+
+    [class*="CayoChat_root"] {
+        left: 20px !important;
+        right: auto !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .cayo-scroll-top {
+        right: 20px !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 50% !important;
+    }
+
+    html[data-cayo-theme="light"] .cayo-mobile-footer {
+        background: #f4f4f5 !important;
+    }
+
+    html[data-cayo-theme="light"] .cayo-scroll-top {
+        background: #e4e4e7 !important;
+        color: #805b00 !important;
+    }
+
+}
+
+/* Ocultar indicador visual de desarrollo Next.js */
+nextjs-portal {
+    display: none !important;
+}
+
+
+/* CAYO MOBILE ALIGNMENT V5 */
+
+@media (max-width: 768px) {
+
+    [class*="CayoChat_root"] {
+        position: fixed !important;
+        left: max(20px, env(safe-area-inset-left)) !important;
+        right: auto !important;
+        bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+        margin: 0 !important;
+        transform: none !important;
+        align-items: flex-start !important;
+    }
+
+    [class*="CayoChat_launcher"] {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        margin: 0 !important;
+        transform: none !important;
+        border-radius: 50% !important;
+    }
+
+    .cayo-scroll-top {
+        right: max(20px, env(safe-area-inset-right)) !important;
+        bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+        width: 48px !important;
+        height: 48px !important;
+        margin: 0 !important;
+    }
+
+    .cayo-mobile-footer {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+
+/* CAYO FOOTER COMPACT V6 */
+
+@media (max-width: 768px) {
+
+    .cayo-mobile-footer {
+        padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+        margin-bottom: 0 !important;
+    }
+
+    .cm-copyright {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        padding: 14px 0 0 !important;
+        margin: 0 !important;
+    }
+
+    [class*="CayoChat_root"],
+    .cayo-scroll-top {
+        bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+
+/* CAYO DESKTOP FOOTER PREMIUM */
+
+.cayo-desktop-copyright {
+    display: none;
+}
+
+@media (min-width: 769px) {
+
+    .cayo-desktop-footer {
+        padding-top: 36px !important;
+        padding-bottom: 0 !important;
+    }
+
+    .cayo-desktop-footer p {
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+    }
+
+    .cayo-desktop-footer a {
+        font-size: 14px !important;
+        line-height: 1.7 !important;
+    }
+
+    .cayo-desktop-footer h2,
+    .cayo-desktop-footer h3,
+    .cayo-desktop-footer h4 {
+        font-size: 17px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .cayo-desktop-footer .cayo-location-link {
+        min-height: 50px !important;
+        font-size: 14px !important;
+    }
+
+    .cayo-desktop-copyright {
+        display: block;
+        grid-column: 1 / -1;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        padding: 22px 20px;
+        margin-top: 30px;
+        border-top: 1px solid rgba(128,128,128,.25);
+        font-size: 13px;
+        color: inherit;
+        opacity: .85;
+    }
+
+    .cayo-desktop-footer a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .cayo-desktop-footer a[href*="wa.me"] {
+        min-height: 50px;
+    }
+}
+
+
+/* CAYO DESKTOP CENTER V7 */
+
+@media (min-width: 769px) {
+
+    .cayo-desktop-footer {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 32px 24px 0 !important;
+        margin: 0 auto !important;
+    }
+
+    .cayo-desktop-footer > div:not(.cayo-desktop-copyright) {
+        width: 100% !important;
+        max-width: 1280px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .cayo-desktop-footer > div:not(.cayo-desktop-copyright):has(> div:nth-child(4)) {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 28px !important;
+        align-items: start !important;
+    }
+
+    .cayo-desktop-footer a[href^="tel:"] {
+        font-size: 25px !important;
+        font-weight: 800 !important;
+        line-height: 1.4 !important;
+    }
+
+    .cayo-desktop-footer .cayo-location-link,
+    .cayo-desktop-footer a[href*="wa.me"] {
+        width: 100% !important;
+        min-height: 48px !important;
+        box-sizing: border-box !important;
+    }
+
+    .cayo-desktop-copyright {
+        width: 100% !important;
+        max-width: 1280px !important;
+        margin: 24px auto 0 !important;
+        padding: 18px 0 !important;
+        text-align: center !important;
+        font-size: 14px !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+
+    .cayo-desktop-footer > div:not(.cayo-desktop-copyright):has(> div:nth-child(4)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}

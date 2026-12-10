@@ -85,10 +85,17 @@ export function Footer() {
         </svg>
         Consultar por WhatsApp
       </a>
+<Link href="/ubicacion" className="cayo-location-link">
+  <MapPin size={19} />
+  <span>Nuestra ubicación - Cómo llegar</span>
+</Link>
     </div>
 
   </div>
-</footer>
+
+<div className="cayo-desktop-copyright">
+  © {new Date().getFullYear()} Ferretería Cayo. Todos los derechos reservados.
+</div></footer>
 <footer className="cayo-mobile-footer">
 
   <div className="cm-company">
@@ -163,11 +170,16 @@ export function Footer() {
       </svg>
       Consultar por WhatsApp
     </a>
+<Link href="/ubicacion" className="cayo-location-link">
+  <MapPin size={19} />
+  <span>Nuestra ubicación - Cómo llegar</span>
+</Link>
   </div>
 
   <div className="cm-copyright">
     © {new Date().getFullYear()} Ferretería Cayo
   </div>
+
 
 </footer>
 </>
