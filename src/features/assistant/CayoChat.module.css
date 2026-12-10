@@ -284,3 +284,41 @@
     padding: 10px;
   }
 }
+
+/* CAYO CHAT CIRCULAR MOBILE V3 */
+
+@media (max-width: 768px) {
+
+    .root {
+        align-items: flex-start !important;
+        left: 16px !important;
+        right: auto !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+        max-width: calc(100vw - 32px) !important;
+    }
+
+    .launcher {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0 !important;
+    }
+
+    .launcher span {
+        display: none !important;
+    }
+
+    .launcher svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .panel {
+        width: min(370px, calc(100vw - 32px)) !important;
+        height: min(520px, calc(100dvh - 110px)) !important;
+    }
+}

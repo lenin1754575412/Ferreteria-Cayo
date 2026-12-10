@@ -5763,3 +5763,339 @@ html[data-cayo-theme="dark"] .cayo-promo-summary a {
         padding-top: 20px;
     }
 }
+
+/* CAYO MOBILE RESPONSIVE FIX */
+@media screen and (max-width: 768px) {
+
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 100px !important;
+  }
+
+  footer * {
+    box-sizing: border-box;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  footer a {
+    line-height: 1.6;
+  }
+
+  footer p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  footer h2,
+  footer h3,
+  footer h4 {
+    margin-bottom: 12px;
+  }
+
+  footer a[href*="wa.me"],
+  footer a[href*="whatsapp"] {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    white-space: normal;
+    justify-content: center;
+  }
+
+  .cayo-scroll-top {
+    position: fixed !important;
+    right: 16px !important;
+    bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    z-index: 90 !important;
+  }
+
+  [class*="CayoChat_root"] {
+    right: 16px !important;
+    bottom: calc(20px + env(safe-area-inset-bottom)) !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  [class*="CayoChat_root"] button {
+    max-width: 100%;
+  }
+
+  img, video {
+    max-width: 100%;
+  }
+
+}
+
+@media screen and (max-width: 480px) {
+
+  footer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  footer a {
+    font-size: 13px;
+  }
+
+  footer h3,
+  footer h4 {
+    font-size: 15px;
+  }
+
+  footer p {
+    font-size: 13px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer *,
+  .cayo-scroll-top {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* CAYO MOBILE FIX V2 */
+@media (max-width: 768px) {
+
+    body {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important;
+    }
+
+    footer {
+        padding-bottom: 24px !important;
+    }
+
+    .cayo-scroll-top {
+        position: fixed !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+        right: 16px !important;
+        left: auto !important;
+        width: 46px !important;
+        height: 46px !important;
+        border-radius: 50% !important;
+    }
+
+    [class*="CayoChat_root"] {
+        position: fixed !important;
+        bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+        left: 16px !important;
+        right: auto !important;
+        max-width: calc(100vw - 90px) !important;
+    }
+
+    footer a[href*="wa.me"],
+    footer a[href*="whatsapp"] {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        margin-bottom: 16px !important;
+        border-radius: 10px !important;
+    }
+
+    footer a {
+        line-height: 1.7 !important;
+    }
+}
+
+
+/* CAYO ACCORDION MOBILE V3 */
+
+.cayo-mobile-footer {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .cayo-desktop-footer {
+        display: none !important;
+    }
+
+    .cayo-mobile-footer {
+        display: block !important;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 24px 20px 20px !important;
+        background: #202124;
+        color: #f4f4f5;
+        border-top: 2px solid #ffc400;
+        font-family: inherit;
+    }
+
+    .cm-company {
+        padding-bottom: 24px;
+    }
+
+    .cm-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .cm-logo svg,
+    .cm-location svg,
+    .cm-phone svg {
+        color: #ffc400;
+        flex-shrink: 0;
+    }
+
+    .cm-logo small {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 1px;
+        font-weight: 800;
+        color: #ffc400;
+    }
+
+    .cm-logo strong {
+        display: block;
+        font-size: 28px;
+        line-height: 1.2;
+        font-weight: 900;
+    }
+
+    .cm-company p {
+        margin: 16px 0;
+        font-size: 14px !important;
+        line-height: 1.6;
+    }
+
+    .cm-location {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .cayo-mobile-footer details {
+        border-top: 1px solid #ffffff26;
+    }
+
+    .cayo-mobile-footer summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+        padding: 16px 0;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .cayo-mobile-footer summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .cayo-mobile-footer summary::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid #ffc400;
+        border-bottom: 2px solid #ffc400;
+        transform: rotate(45deg);
+        margin-right: 5px;
+        transition: transform .2s;
+    }
+
+    .cayo-mobile-footer details[open] summary::after {
+        transform: rotate(225deg);
+    }
+
+    .cayo-mobile-footer nav {
+        display: grid;
+        gap: 4px;
+        padding: 0 0 16px;
+    }
+
+    .cayo-mobile-footer nav a {
+        color: inherit;
+        text-decoration: none;
+        font-size: 14px !important;
+        padding: 10px 0;
+    }
+
+    .cm-contact {
+        border-top: 1px solid #ffffff26;
+        padding: 24px 0 20px;
+    }
+
+    .cm-contact h3 {
+        font-size: 16px !important;
+        margin: 0 0 18px;
+    }
+
+    .cm-phone {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        font-size: 22px !important;
+        font-weight: 800;
+        text-decoration: none;
+        margin-bottom: 16px;
+    }
+
+    .cm-whatsapp {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #ffc400;
+        color: #171717 !important;
+        border-radius: 10px;
+        min-height: 52px !important;
+        width: 100%;
+        font-size: 15px !important;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 12px;
+    }
+
+    .cm-copyright {
+        text-align: center;
+        border-top: 1px solid #ffffff26;
+        padding: 22px 0 6px;
+        font-size: 13px;
+        opacity: .85;
+    }
+
+    html[data-cayo-theme="light"] .cayo-mobile-footer {
+        background: #f4f4f5;
+        color: #18181b;
+    }
+
+    html[data-cayo-theme="light"] .cayo-mobile-footer details,
+    html[data-cayo-theme="light"] .cm-contact,
+    html[data-cayo-theme="light"] .cm-copyright {
+        border-color: #d4d4d8;
+    }
+
+    body {
+        padding-bottom: calc(80px + env(safe-area-inset-bottom)) !important;
+    }
+
+    .cayo-scroll-top {
+        width: 48px !important;
+        height: 48px !important;
+        border-radius: 50% !important;
+        background: #363636 !important;
+        color: #ffc400 !important;
+    }
+}
