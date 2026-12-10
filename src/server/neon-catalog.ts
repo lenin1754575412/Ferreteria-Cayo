@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
-import type { Product } from "@/features/catalog/data/store";
+import { products as initialProducts, type Product } from "@/features/catalog/data/store";
+import { AuthError } from "./neon-auth";
 
 export async function products(
   includeInactive = false
@@ -7,7 +8,10 @@ export async function products(
   const url = process.env.DATABASE_URL;
 
   if (!url) {
-    throw new Error("Conexion PostgreSQL no configurada");
+    if (includeInactive) {
+      throw new AuthError("Falta DATABASE_URL en el servidor.", 503);
+    }
+    return initialProducts.filter(product => product.active !== false);
   }
 
   const sql = neon(url);

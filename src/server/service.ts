@@ -23,7 +23,7 @@ const cloudApi = {
  collectDiscount: unavailable,
  setup: unavailable
 };
-export const api = (process.env.VERCEL === '1' ? cloudApi : (process.env.DATABASE_URL || process.env.NODE_ENV === 'production') ? {...(engine as any), ...neonAuth} : engine) as any;
+export const api = (process.env.VERCEL === '1' ? cloudApi : engine) as any;
 export async function userFrom(request: NextRequest) { return api.session(request.cookies.get('cayo_session')?.value); }
 export async function handle(request: NextRequest, action: (user: any, body: any) => Promise<any>) {
  try {
@@ -34,6 +34,9 @@ export async function handle(request: NextRequest, action: (user: any, body: any
   }
   const user = await userFrom(request);
   const body = ['GET','HEAD','DELETE'].includes(request.method) ? {} : await request.json();
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+   return NextResponse.json({success:false,error:'Envía un objeto JSON.'},{status:400});
+  }
   return NextResponse.json(await action(user, body), {headers:{'Cache-Control':'no-store'}});
  } catch (error: any) {
   const status=error.status || (error instanceof SyntaxError ? 400 : 500);
