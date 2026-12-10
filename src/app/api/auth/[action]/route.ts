@@ -1,10 +1,10 @@
-import {NextRequest,NextResponse} from 'next/server';
-import {api,handle,userFrom} from '@/server/service';
+import {NextRequest} from 'next/server';
+import {api,handle} from '@/server/service';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 export async function GET(request:NextRequest, props:{params: Promise<{action:string}>}) {
  const params = await props.params;
- return handle(request,async user=> {if(params.action!=='me') return {error:'Ruta inválida.'}; return {user};});
+ return handle(request,async user=> {if(params.action!=='me') throw new api.AppError('Ruta inválida.',404); return {user};});
 }
 export async function POST(request:NextRequest, props:{params: Promise<{action:string}>}) {
  const params = await props.params;
