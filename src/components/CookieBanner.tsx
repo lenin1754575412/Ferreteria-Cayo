@@ -107,7 +107,7 @@ export default function CookieBanner() {
           </div>
 
           <div className="information">
-            <div className="eyebrow">
+            <div className="cayo-cookie-eyebrow">
               <ShieldCheck size={14} />
               PRIVACIDAD Y COOKIES
             </div>
@@ -184,7 +184,14 @@ export default function CookieBanner() {
           min-width: 0;
         }
 
-        .eyebrow {
+        .cayo-cookie-eyebrow {
+  background: transparent !important;
+  color: #ffbe00 !important;
+  padding: 0 !important;
+  width: fit-content !important;
+  height: auto !important;
+  border: none !important;
+
           display: flex;
           align-items: center;
           gap: 6px;
