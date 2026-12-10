@@ -109,6 +109,12 @@ export default function CayoModernHome({ products, allBrands }: {
         <div className={s.topbar}>
           <div className={s.topinner}>
             <span><MapPin /> Leymebamba, Chachapoyas</span>
+<a href="/ubicacion" className="cayo-top-location" aria-label="Como llegar a Ferreteria Cayo">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <path d="M3 11L22 2L13 21L11 13L3 11Z" />
+  </svg>
+  <span>C&oacute;mo llegar</span>
+</a>
             <span><Truck /> Envíos a todo el Perú</span>
             <span><ShieldCheck /> Calidad garantizada</span>
             <span><Headphones /> Atención personalizada</span>

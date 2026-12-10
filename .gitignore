@@ -106,3 +106,10 @@ node_modules/
 *.sqlite-*
 *.db
 *.db-*
+.vercel
+.env*
+
+.env
+.env.*
+!.env.example
+.vercel/

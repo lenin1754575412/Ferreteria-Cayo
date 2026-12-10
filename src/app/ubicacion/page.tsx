@@ -1,3 +1,4 @@
+import CayoModernHeader from "../CayoModernHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -17,7 +18,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${coordin
 
 export default function UbicacionPage() {
   return (
-    <main className={styles.page}>
+    <><CayoModernHeader /><main className={styles.page}>
 
       <div className={styles.container}>
 
@@ -113,6 +114,6 @@ export default function UbicacionPage() {
 
       </div>
 
-    </main>
+    </main></>
   );
 }

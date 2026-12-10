@@ -6400,3 +6400,129 @@ nextjs-portal {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 }
+
+
+/* CAYO TOP LOCATION V1 */
+
+*:has(> .cayo-top-location) {
+    position: relative;
+}
+
+.cayo-top-location {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #171717 !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: background .2s ease;
+}
+
+.cayo-top-location:hover {
+    background: rgba(0,0,0,.10);
+}
+
+@media (max-width: 768px) {
+    .cayo-top-location {
+        position: static;
+        transform: none;
+        margin-left: auto;
+        font-size: 11px;
+        gap: 5px;
+        padding: 4px 6px;
+    }
+}
+
+
+/* CAYO WHATSAPP FLOAT V1 */
+
+.cayo-whatsapp-float {
+    position: fixed;
+    right: 24px;
+    bottom: 150px;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 19px;
+    border-radius: 50px;
+    background: #25d366;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 5px 18px rgba(0,0,0,.25);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.cayo-whatsapp-float:hover {
+    background: #1ebe5d;
+    transform: translateY(-4px);
+}
+
+.cayo-whatsapp-float:focus-visible {
+    outline: 3px solid #ffc107;
+    outline-offset: 4px;
+}
+
+.cayo-wa-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 12px);
+    background: #202124;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 9px;
+    white-space: nowrap;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease;
+    pointer-events: none;
+}
+
+.cayo-whatsapp-float:hover .cayo-wa-tooltip,
+.cayo-whatsapp-float:focus-visible .cayo-wa-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+    .cayo-whatsapp-float {
+        right: 16px;
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+        width: 49px;
+        height: 49px;
+        min-height: 49px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .cayo-wa-text,
+    .cayo-wa-tooltip {
+        display: none;
+    }
+
+    .cayo-whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cayo-whatsapp-float,
+    .cayo-wa-tooltip {
+        transition: none;
+    }
+}

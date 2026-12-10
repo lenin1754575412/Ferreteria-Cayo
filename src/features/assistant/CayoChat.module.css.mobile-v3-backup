@@ -1,0 +1,286 @@
+.root {
+  position: fixed;
+  right: 22px;
+  bottom: 82px;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: Arial, sans-serif;
+}
+
+.root * { box-sizing: border-box; }
+
+.launcher {
+  border: 0;
+  border-radius: 50px;
+  background: #ffc400;
+  color: #171717;
+  padding: 13px 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 24px #0004;
+  transition: transform .2s;
+}
+
+.launcher:hover { transform: translateY(-3px); }
+
+.panel {
+  width: 370px;
+  height: min(520px, calc(100dvh - 180px));
+  display: flex;
+  flex-direction: column;
+  background: #202124;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 50px #0005;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #ffc400;
+  color: #171717;
+}
+
+.avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #171717;
+  color: #ffc400;
+  border-radius: 50%;
+}
+
+.heading { flex: 1; }
+.heading strong { display: block; font-size: 18px; }
+.heading small { font-size: 11px; }
+
+.header button {
+  border: 0;
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.date {
+  text-align: center;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.assistant, .user {
+  max-width: 90%;
+  padding: 11px 13px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant {
+  align-self: flex-start;
+  background: #333;
+  color: #fff;
+  border-bottom-left-radius: 3px;
+}
+
+.user {
+  align-self: flex-end;
+  background: #ffc400;
+  color: #171717;
+  border-bottom-right-radius: 3px;
+}
+
+.suggestions { display: grid; gap: 7px; }
+
+.suggestions button {
+  background: transparent;
+  color: #ffc400;
+  border: 1px solid #79651c;
+  border-radius: 9px;
+  padding: 9px;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestions button:hover { background: #ffffff0d; }
+
+.form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #444;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  background: #303030;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.form button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  border: 0;
+  border-radius: 9px;
+  background: #ffc400;
+  color: #171717;
+  cursor: pointer;
+}
+
+.form button:disabled { opacity: .5; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px 12px;
+  font-size: 10px;
+  color: #aaa;
+}
+
+.footer a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffc400;
+  text-decoration: none;
+}
+
+.spin { animation: cayoSpin 1s linear infinite; }
+@keyframes cayoSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .root { right: 12px; bottom: 75px; }
+  .panel {
+    width: min(370px, calc(100vw - 24px));
+    height: min(520px, calc(100dvh - 165px));
+  }
+  .form input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher { transition: none; }
+}
+
+/* CAYO AI QUOTA */
+
+.quotaBar {
+  padding: 10px 14px;
+  background: #191919;
+  border-bottom: 1px solid #444;
+  color: #ddd;
+  font-size: 11px;
+}
+
+.quotaLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.quotaLabel strong {
+  color: #ffc400;
+}
+
+.quotaTrack {
+  height: 5px;
+  margin: 7px 0;
+  background: #444;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.quotaTrack > div {
+  height: 100%;
+  background: #ffc400;
+  border-radius: inherit;
+  transition: width .3s ease;
+}
+
+.quotaBar button {
+  color: #ffc400;
+  background: transparent;
+  border: 1px solid #555;
+  border-radius: 7px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.loginGate {
+  padding: 14px;
+  border-top: 1px solid #444;
+  text-align: center;
+  background: #202124;
+  color: #fff;
+}
+
+.loginGate strong {
+  font-size: 17px;
+  color: #ffc400;
+}
+
+.loginGate p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #ccc;
+  margin: 8px 0 12px;
+}
+
+.loginButton,
+.registerButton {
+  display: block;
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.loginButton {
+  background: #ffc400;
+  color: #171717 !important;
+}
+
+.registerButton {
+  border: 1px solid #ffc400;
+  color: #ffc400 !important;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .loginGate {
+    padding: 10px;
+  }
+}
