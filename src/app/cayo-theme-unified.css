@@ -1328,3 +1328,18 @@ body:has(.cayo-cart-page) .cayo-quick-trigger {
 
 /* FIN CAYO BOTONES FLOTANTES ALINEADOS */
 
+
+/* CAYO FLOTANTES COMPACTOS MOVIL */
+
+@media (max-width: 768px) {
+    html body .cayo-whatsapp-float,
+    html body [class*="CayoChat_launcher"] {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+}
+
+/* FIN CAYO FLOTANTES COMPACTOS MOVIL */
+

@@ -1803,3 +1803,48 @@
 }
 /* FIN CAYO MOBILE FINAL */
 
+
+/* CAYO CATEGORIAS MOVIL CENTRADAS */
+
+@media (max-width: 768px) {
+
+    .categories {
+        display: grid !important;
+        grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+        gap: 8px;
+    }
+
+    .categories > a {
+        grid-column: span 2;
+        min-width: 0;
+        min-height: 80px;
+        padding: 10px 3px;
+        text-align: center;
+    }
+
+    .categories > a:nth-child(5):nth-last-child(3) {
+        grid-column: 2 / span 2;
+    }
+
+    .categories strong {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 340px) {
+    .categories {
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    }
+
+    .categories > a:nth-child(5):nth-last-child(3) {
+        grid-column: span 2;
+    }
+
+    .categories > a:last-child {
+        grid-column: 3 / span 2;
+    }
+}
+
+/* FIN CAYO CATEGORIAS MOVIL CENTRADAS */
+
