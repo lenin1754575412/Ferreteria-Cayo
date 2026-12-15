@@ -21,6 +21,7 @@ export default function CayoChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
+    const conversation = useRef<Message[]>([]);
 
   const [quota, setQuota] = useState<Quota | null>(null);
   const [quotaError, setQuotaError] = useState(false);
@@ -73,10 +74,23 @@ export default function CayoChat() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message })
+        body: JSON.stringify({
+          message,
+          history: conversation.current.slice(-6).map(item => ({
+            role: item.role,
+            text: item.text.slice(0, 700)
+          }))
+        })
       });
 
       const data = await response.json();
+
+      if (response.ok && typeof data.answer === "string" && data.answer.trim()) {
+        conversation.current = conversation.current.concat(
+          { role: "user", text: message },
+          { role: "assistant", text: data.answer }
+        ).slice(-6);
+      }
 
       setMessages(prev => [
         ...prev,

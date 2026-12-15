@@ -57,6 +57,27 @@ export async function POST(req: NextRequest) {
     const body = JSON.parse(raw);
     const message = body.message;
 
+    const history: {
+      role: "user" | "model";
+      parts: { text: string }[];
+    }[] = [];
+
+    if (Array.isArray(body.history)) {
+      for (const item of body.history.slice(-6)) {
+        if (!item || typeof item.text !== "string") continue;
+        if (item.role !== "user" && item.role !== "assistant") continue;
+
+        const role = item.role === "assistant" ? "model" : "user";
+        const expected = history.length % 2 === 0 ? "user" : "model";
+        const text = item.text.trim().slice(0, 700);
+
+        if (role === expected && text) {
+          history.push({ role, parts: [{ text }] });
+        }
+      }
+      if (history.length % 2 !== 0) history.pop();
+    }
+
     if (typeof message !== "string" || !message.trim() || message.length > 700) {
       return NextResponse.json({ error: "Pregunta no valida" }, { status: 400 });
     }
@@ -99,7 +120,15 @@ export async function POST(req: NextRequest) {
               Ubicacion: Leymebamba, Chachapoyas, Amazonas, Peru.
               WhatsApp: +51 992 110 555.
               Web: https://ferreteria-cayo.vercel.app
-              Responde en espanol, profesionalmente y de forma breve.
+              Responde en espanol, de forma natural, clara y profesional.
+              Analiza la ultima pregunta del cliente.
+              Utiliza la conversacion anterior cuando sea relevante.
+              No repitas respuestas anteriores si cambia la pregunta.
+              Responde saludos de forma amable.
+              Explica diferencias entre materiales y herramientas.
+              Si faltan detalles, pregunta al cliente.
+              Prioriza una respuesta util antes de recomendar WhatsApp.
+              Evita respuestas genericas cuando puedas explicar el tema.
               Ayuda con herramientas, construccion, pinturas, electricidad,
               jardineria, sanitarios y materiales.
               No inventes precios, stock, horarios ni promociones.
@@ -110,13 +139,16 @@ export async function POST(req: NextRequest) {
               Para trabajos peligrosos recomienda asistencia profesional.`
             }]
           },
-          contents: [{
-            role: "user",
-            parts: [{ text: message.trim() }]
-          }],
+          contents: [
+            ...history,
+            {
+              role: "user",
+              parts: [{ text: message.trim() }]
+            }
+          ],
           generationConfig: {
             temperature: 0.4,
-            maxOutputTokens: 1024
+            maxOutputTokens: 4096
           }
         }),
         signal: AbortSignal.timeout(25000)
@@ -124,6 +156,7 @@ export async function POST(req: NextRequest) {
     );
 
     if (!response.ok) {
+      console.warn("[Cayo IA] Gemini HTTP:", response.status);
       return NextResponse.json(
         { error: "Asistente temporalmente no disponible." },
         { status: 503 }
@@ -136,8 +169,19 @@ export async function POST(req: NextRequest) {
       ?.map((p: { text?: string }) => p.text || "")
       ?.join("\n");
 
+    if (!answer?.trim()) {
+      console.warn(
+        "[Cayo IA] Respuesta vacia:",
+        data.candidates?.[0]?.finishReason || "UNKNOWN"
+      );
+
+      return NextResponse.json({
+        error: "No pude generar una respuesta en este momento. Intenta nuevamente."
+      }, { status: 503 });
+    }
+
     return NextResponse.json({
-      answer: answer || "Consulta con nuestro equipo por WhatsApp."
+      answer: answer.trim()
     });
   } catch {
     return NextResponse.json(
