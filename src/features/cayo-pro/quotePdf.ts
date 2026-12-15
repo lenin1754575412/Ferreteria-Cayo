@@ -153,9 +153,16 @@ export async function downloadQuote(
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
 
-    const details = [product.brand, product.sku]
-      .filter(Boolean)
-      .join(" / ");
+    const brand = clean(product.brand || "");
+    const sku = clean(product.sku || "");
+
+    const validSku = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,39}$/.test(sku)
+      && !/\.(jpg|jpeg|png|webp|svg|gif)/i.test(sku);
+
+    const details = [
+      brand ? "Marca: " + brand : "",
+      validSku ? "C\u00f3digo: " + sku : ""
+    ].filter(Boolean).join(" | ");
 
     const meta: string[] = details
       ? doc.splitTextToSize(details, 81)
