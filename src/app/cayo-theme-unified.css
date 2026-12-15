@@ -1827,3 +1827,14 @@ html body .shipping-whatsapp a {
 }
 
 /* FIN CAYO ENVIOS UNIFICADO V3 */
+
+/* CAYO FOOTER SIN BOTONES SUPERPUESTOS */
+
+html body.cayo-footer-visible .cayo-whatsapp-float,
+html body.cayo-footer-visible .cayo-quick-trigger,
+html body.cayo-footer-visible .cayo-scroll-top,
+html body.cayo-footer-visible [class*="CayoChat_launcher"][aria-expanded="false"] {
+    display: none !important;
+}
+
+/* FIN CAYO FOOTER SIN BOTONES SUPERPUESTOS */

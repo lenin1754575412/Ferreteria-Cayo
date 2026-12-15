@@ -1,10 +1,11 @@
+import FooterFloatGuard from "./FooterFloatGuard";
 import Link from "next/link";
 import { House, MapPin, Phone } from "lucide-react";
 import s from "@/app/cayo-modern.module.css";
 
 export function Footer() {
   return (
-<><footer className={`${s.footerPro} cayo-desktop-footer`}>
+<><FooterFloatGuard /><footer className={`${s.footerPro} cayo-desktop-footer`}>
   <div className={s.footerGrid}>
 
     <div className={s.footerCompany}>
