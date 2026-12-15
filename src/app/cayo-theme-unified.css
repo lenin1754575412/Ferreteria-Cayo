@@ -1280,3 +1280,51 @@ body:has(.cayo-cart-page) .cayo-quick-trigger {
 
 /* FIN CAYO CARRITO DISENO UNIFICADO V2 */
 
+
+/* CAYO BOTONES FLOTANTES ALINEADOS */
+
+@media (max-width: 768px) {
+
+    html body .cayo-whatsapp-float {
+        position: fixed !important;
+        right: max(14px, env(safe-area-inset-right)) !important;
+        left: auto !important;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+        width: 48px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+    }
+
+    html body [class*="CayoChat_root"] {
+        position: fixed !important;
+        left: max(14px, env(safe-area-inset-left)) !important;
+        right: auto !important;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+        max-width: calc(100vw - 28px) !important;
+    }
+
+    html body [class*="CayoChat_launcher"] {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+    }
+
+    html body .cayo-scroll-top {
+        right: 14px !important;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    html body .cayo-wa-text,
+    html body .cayo-wa-tooltip {
+        display: none !important;
+    }
+}
+
+/* FIN CAYO BOTONES FLOTANTES ALINEADOS */
+
