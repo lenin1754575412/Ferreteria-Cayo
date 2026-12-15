@@ -460,3 +460,37 @@
         font-size: 30px;
     }
 }
+
+/* CAYO LOGIN MOBILE V1 */
+
+@media (max-width: 760px) {
+    .visual {
+        display: none;
+    }
+
+    .layout {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panelWrap {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+    }
+
+    .panel {
+        width: 100%;
+        padding: 20px 16px;
+    }
+
+    .formArea :global(.cayo-form) input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .formArea :global(.cayo-form) > button {
+        min-height: 48px;
+        font-size: 16px;
+    }
+}

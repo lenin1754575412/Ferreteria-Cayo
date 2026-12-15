@@ -24,7 +24,7 @@ export default function Checkout() {
         description="Completa tus datos para realizar el pedido."
       />
 
-      <main className="wrap">
+      <main className="wrap cayo-checkout-page">
         <CheckoutForm />
       </main>
 

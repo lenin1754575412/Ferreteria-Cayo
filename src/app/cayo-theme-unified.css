@@ -636,3 +636,647 @@ html body :is(
 }
 
 /* FIN DEL SISTEMA VISUAL CAYO */
+
+/* CAYO RESPONSIVE CLIENTES V1 START */
+
+.cayo-account-page {
+    max-width: 850px;
+    padding-top: 24px;
+    padding-bottom: 36px;
+    color: var(--cayo-text);
+}
+
+.cayo-account-welcome {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border-radius: 14px;
+    background: #202124;
+    color: #ffffff;
+}
+
+.cayo-account-welcome > svg {
+    color: #ffbe00;
+    flex-shrink: 0;
+}
+
+.cayo-account-welcome h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.cayo-account-welcome p {
+    color: #d5d5d5;
+    margin: 0;
+    font-size: 14px;
+}
+
+.cayo-account-page .cayo-card {
+    overflow-wrap: anywhere;
+}
+
+.cayo-account-page .cayo-card h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.cayo-account-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cayo-account-options > a,
+.cayo-account-security {
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border: 1px solid var(--cayo-border);
+    border-radius: 12px;
+}
+
+.cayo-account-options > a {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    font-weight: 700;
+}
+
+.cayo-account-options > a svg:first-child {
+    color: var(--cayo-accent);
+}
+
+.cayo-account-options > a svg:last-child {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.cayo-account-options > a:hover {
+    border-color: #ffbe00;
+}
+
+.cayo-account-security {
+    margin-top: 16px;
+    padding: 14px;
+}
+
+.cayo-account-security summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 40px;
+}
+
+.cayo-account-security summary svg {
+    color: var(--cayo-accent);
+}
+
+.cayo-account-security .cayo-form {
+    margin: 10px 0 0;
+}
+
+/* CARRITO: MODO CLARO Y OSCURO */
+
+html body .cayo-cart-page {
+    background: var(--cayo-bg);
+    color: var(--cayo-text);
+}
+
+html body .cayo-cart-page :is(
+    .cart-product-fixed,
+    .cayo-cart-empty,
+    .cayo-cart-summary,
+    .cayo-cart-category-card,
+    .cayo-cart-trust > div
+) {
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border: 1px solid var(--cayo-border);
+}
+
+html body .cayo-cart-page :is(
+    .cart-product-fixed-info,
+    .cart-product-fixed-total,
+    .cayo-cart-empty h2,
+    .cayo-cart-section-heading h2,
+    .cayo-cart-section-heading > a,
+    .cayo-cart-summary-line strong,
+    .cayo-cart-trust strong
+) {
+    color: var(--cayo-text);
+}
+
+html body .cayo-cart-page :is(
+    .cart-product-fixed-brand,
+    .cayo-cart-empty > p,
+    .cayo-cart-category-card p,
+    .cayo-cart-trust span,
+    .cayo-cart-summary-info,
+    .cayo-cart-summary-line,
+    .cayo-cart-summary-total small
+) {
+    color: var(--cayo-muted);
+}
+
+html body .cayo-cart-summary-line {
+    border-color: var(--cayo-border);
+}
+
+html body .cayo-cart-summary-head span,
+html body .cayo-cart-summary-total > strong,
+html body .cayo-cart-category-link {
+    color: var(--cayo-accent);
+}
+
+html body .cayo-cart-whatsapp,
+html body .cayo-cart-secondary-button {
+    background: var(--cayo-secondary);
+    color: var(--cayo-text);
+    border: 1px solid var(--cayo-border);
+}
+
+html body .cayo-cart-hero-inner,
+html body .cayo-cart-hero h1,
+html body .cayo-cart-help h2 {
+    color: #ffffff;
+}
+
+html body .cart-product-fixed-quantity :is(button, span) {
+    background: var(--cayo-secondary);
+    color: var(--cayo-text);
+    border-color: var(--cayo-border);
+}
+
+html body .cart-product-fixed-image {
+    object-fit: contain;
+    background: #ffffff;
+}
+
+html body .cayo-cart-primary-button,
+html body .cayo-cart-summary-button {
+    background: #ffbe00;
+    color: #171717;
+}
+
+/* CELULARES */
+
+@media (max-width: 760px) {
+
+    .wrap {
+        padding-left: 14px;
+        padding-right: 14px;
+        min-width: 0;
+    }
+
+    .brand-head .brand-inner {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px !important;
+        min-height: 0;
+        padding: 12px !important;
+    }
+
+    .brand-head .logo {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 30px;
+        min-width: 0;
+    }
+
+    .brand-head .logo small {
+        font-size: 9px;
+        line-height: 1.3;
+        white-space: normal;
+    }
+
+    .brand-head .cayo-header-account {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .brand-head .search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        margin: 0;
+    }
+
+    .brand-head .search input {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .brand-head .search button {
+        height: 44px;
+        padding: 0 14px;
+    }
+
+    .nav .nav-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow: visible;
+        gap: 4px;
+        padding: 7px;
+    }
+
+    .nav .nav-inner > a,
+    .nav .nav-item > button {
+        min-height: 38px;
+        height: auto;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .cayo-account-options {
+        grid-template-columns: 1fr;
+    }
+
+    .cayo-account-welcome {
+        padding: 16px;
+    }
+
+    .cayo-account-page .cayo-card,
+    .cayo-checkout-page .cayo-form,
+    .cayo-checkout-page .cayo-card {
+        padding: 16px;
+        margin: 16px 0;
+    }
+
+    .cayo-checkout-page .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .cayo-checkout-page :is(input, select, textarea),
+    .cayo-account-page input {
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .cayo-checkout-page .btn {
+        width: 100%;
+        min-height: 46px;
+        color: #171717;
+    }
+
+    .cayo-cart-hero {
+        padding: 20px 0;
+    }
+
+    .cayo-cart-hero-inner {
+        gap: 14px;
+    }
+
+    .cayo-cart-hero h1 {
+        font-size: 30px;
+        letter-spacing: -.5px;
+    }
+
+    .cayo-cart-hero p {
+        font-size: 14px;
+    }
+
+    .cayo-cart-hero-side {
+        padding: 10px 14px;
+    }
+
+    .cayo-cart-hero-number {
+        width: 40px;
+        height: 40px;
+    }
+
+    .cayo-cart-main {
+        padding-top: 16px;
+        padding-bottom: 24px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .cart-products-fixed {
+        gap: 10px;
+    }
+
+    .cart-product-fixed {
+        grid-template-columns: 65px minmax(0, 1fr) 36px;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .cart-product-fixed-image {
+        width: 65px;
+        height: 65px;
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .cart-product-fixed-info {
+        grid-column: 2 / 4;
+        grid-row: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        gap: 4px;
+    }
+
+    .cart-product-fixed-info strong {
+        font-size: 14px;
+    }
+
+    .cart-product-fixed-quantity {
+        grid-column: 1 / 3;
+        grid-row: 2;
+    }
+
+    .cart-product-fixed-total {
+        grid-column: 1 / 3;
+        grid-row: 3;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .cart-product-fixed-delete {
+        grid-column: 3;
+        grid-row: 2 / 4;
+        min-height: 44px;
+    }
+
+    .cayo-cart-summary {
+        padding: 16px;
+    }
+
+    .cayo-cart-category-card {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .cayo-cart-category-number {
+        display: none;
+    }
+
+    .cayo-cart-category-card h3 {
+        font-size: 20px;
+    }
+
+    .cayo-cart-category-link {
+        position: static;
+        margin-top: 14px;
+    }
+
+    .cayo-cart-category-card p {
+        max-width: 100%;
+    }
+
+    .cayo-cart-section-heading h2 {
+        font-size: 24px;
+    }
+
+    .cayo-cart-help-wrap {
+        padding-bottom: 24px;
+    }
+
+    .cayo-cart-help {
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .cayo-cart-help h2 {
+        font-size: 21px;
+    }
+
+    .cayo-quick-trigger {
+        display: none !important;
+    }
+
+    body:has(.cayo-checkout-page) .cayo-whatsapp-float,
+    body:has(.cayo-checkout-page) [class*="CayoChat_root"],
+    body:has(#cayo-login-premium) .cayo-whatsapp-float,
+    body:has(#cayo-login-premium) [class*="CayoChat_root"],
+    body:has(.cayo-account-page) .cayo-whatsapp-float,
+    body:has(.cayo-account-page) [class*="CayoChat_root"] {
+        display: none !important;
+    }
+}
+
+/* CAYO RESPONSIVE CLIENTES V1 END */
+
+/* CAYO CARRITO ENCABEZADO UNIFICADO */
+
+html body .cayo-cart-hero {
+    background: var(--cayo-secondary) !important;
+    color: var(--cayo-text) !important;
+    padding: 25px 0 28px !important;
+    min-height: 0 !important;
+    border-bottom: 1px solid var(--cayo-border);
+}
+
+.cayo-cart-hero::after {
+    display: none !important;
+}
+
+html body .cayo-cart-hero-inner {
+    color: var(--cayo-text) !important;
+    align-items: center;
+    gap: 20px;
+}
+
+html body .cayo-cart-eyebrow {
+    background: transparent;
+    color: var(--cayo-accent);
+    min-height: 0;
+    padding: 0;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+}
+
+html body .cayo-cart-hero h1 {
+    color: var(--cayo-text) !important;
+    font-size: clamp(27px, 3vw, 38px) !important;
+    letter-spacing: -.7px;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+html body .cayo-cart-hero p {
+    color: var(--cayo-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html body .cayo-cart-hero-side {
+    background: var(--cayo-surface);
+    border: 1px solid var(--cayo-border);
+    color: var(--cayo-text);
+    border-radius: 12px;
+    padding: 10px 16px;
+}
+
+html body .cayo-cart-hero-side span {
+    color: var(--cayo-muted);
+    font-size: 12px;
+}
+
+.cayo-cart-hero-number {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+@media (max-width: 760px) {
+    html body .cayo-cart-hero {
+        padding: 16px 0 !important;
+    }
+
+    html body .cayo-cart-hero-inner {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    html body .cayo-cart-hero h1 {
+        font-size: 27px !important;
+    }
+
+    html body .cayo-cart-hero p {
+        font-size: 13px;
+    }
+
+    html body .cayo-cart-hero-side {
+        width: 100%;
+        padding: 8px 12px;
+    }
+}
+
+/* FIN CAYO CARRITO ENCABEZADO UNIFICADO */
+
+
+/* CAYO CARRITO DISENO UNIFICADO V2 */
+
+html body .cart-products-fixed {
+    gap: 12px;
+}
+
+html body .cart-product-fixed {
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+html body .cayo-cart-summary {
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: none;
+}
+
+html body .cayo-cart-category-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 165px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--cayo-surface);
+    border: 1px solid var(--cayo-border);
+    box-shadow: none;
+}
+
+.cayo-cart-category-number {
+    display: none !important;
+}
+
+.cayo-cart-category-card > div:nth-child(2) > span {
+    display: none;
+}
+
+html body .cayo-cart-category-card h3 {
+    color: var(--cayo-text);
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+html body .cayo-cart-category-card p {
+    color: var(--cayo-muted);
+    max-width: 100%;
+    font-size: 14px;
+}
+
+html body .cayo-cart-category-link {
+    position: static;
+    margin-top: 18px;
+    color: var(--cayo-accent);
+}
+
+html body .cayo-cart-section-heading h2 {
+    font-size: clamp(24px, 3vw, 30px);
+}
+
+html body .cayo-cart-section-heading > div > span {
+    color: var(--cayo-accent);
+}
+
+html body .cayo-cart-categories {
+    padding-bottom: 30px;
+}
+
+html body .cayo-cart-help {
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border: 1px solid var(--cayo-border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+html body .cayo-cart-help h2 {
+    color: var(--cayo-text) !important;
+    font-size: 24px;
+}
+
+html body .cayo-cart-help p {
+    color: var(--cayo-muted);
+    font-size: 14px;
+}
+
+html body .cayo-cart-help > div > span {
+    color: var(--cayo-accent);
+}
+
+body:has(.cayo-cart-page) .cayo-quick-trigger {
+    display: none !important;
+}
+
+@media (min-width: 769px) {
+    body:has(.cayo-cart-page) .cayo-scroll-top {
+        bottom: 224px !important;
+    }
+}
+
+@media (max-width: 760px) {
+    html body .cart-product-fixed {
+        padding: 12px;
+    }
+
+    html body .cayo-cart-category-card {
+        min-height: 0;
+        padding: 14px;
+    }
+
+    html body .cayo-cart-category-card h3 {
+        font-size: 18px;
+    }
+
+    html body .cayo-cart-help {
+        padding: 16px;
+    }
+
+    html body .cayo-cart-help h2 {
+        font-size: 20px;
+    }
+}
+
+/* FIN CAYO CARRITO DISENO UNIFICADO V2 */
+
