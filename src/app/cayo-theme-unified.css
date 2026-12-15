@@ -1838,3 +1838,190 @@ html body.cayo-footer-visible [class*="CayoChat_launcher"][aria-expanded="false"
 }
 
 /* FIN CAYO FOOTER SIN BOTONES SUPERPUESTOS */
+
+/* CAYO PRO DISENO UNIFICADO V1 */
+
+html body .cayo-pro-shell {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+html body .cayo-pro {
+    --cp-navy: var(--cayo-text);
+    --cp-muted: var(--cayo-muted);
+    --cp-accent: var(--cayo-yellow);
+    --cp-edge: var(--cayo-border);
+    color: var(--cayo-text);
+}
+
+html body .cayo-pro-heading {
+    margin-bottom: 25px;
+}
+
+html body .cayo-pro-heading h1 {
+    font-size: clamp(26px, 3vw, 38px);
+    color: var(--cayo-text);
+}
+
+html body .cayo-pro-topline {
+    color: var(--cayo-accent);
+}
+
+html body .cayo-pro-heading p {
+    color: var(--cayo-muted);
+    font-size: 15px;
+}
+
+html body .cayo-pro :is(
+    .cayo-pro-panel,
+    .cayo-pro-filter,
+    .cayo-pro-product,
+    .cayo-pro-order
+) {
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border-color: var(--cayo-border);
+    border-radius: 12px;
+    box-shadow: var(--cayo-shadow);
+}
+
+html body .cayo-pro label {
+    color: var(--cayo-text);
+}
+
+html body .cayo-pro input:not([type="checkbox"]),
+html body .cayo-pro select {
+    background: var(--cayo-secondary);
+    color: var(--cayo-text);
+    border-color: var(--cayo-border);
+    border-radius: 8px;
+    min-height: 44px;
+    font-size: 16px;
+}
+
+html body .cayo-pro input::placeholder {
+    color: var(--cayo-muted);
+}
+
+html body .cayo-pro-secondary {
+    background: var(--cayo-surface);
+    color: var(--cayo-text) !important;
+    border-color: var(--cayo-border);
+    border-radius: 8px;
+}
+
+html body .cayo-pro-secondary:hover {
+    border-color: var(--cayo-yellow);
+}
+
+html body .cayo-pro-button {
+    background: #ffbe00;
+    color: #151515 !important;
+    border-radius: 8px;
+    min-height: 46px;
+}
+
+html body .cayo-pro-button:hover {
+    transform: none;
+}
+
+html body .cayo-pro-quote-row {
+    padding: 18px 0;
+    border-color: var(--cayo-border);
+}
+
+html body .cayo-pro-quote-row small {
+    color: var(--cayo-muted);
+}
+
+html body .cayo-pro-quote-row > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+html body .cayo-pro-quote-total {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 10px;
+    background: var(--cayo-secondary);
+}
+
+html body .cayo-pro-quote-total strong {
+    color: var(--cayo-accent);
+    font-size: 26px;
+}
+
+html body .cayo-pro-note {
+    color: var(--cayo-muted);
+    font-size: 13px;
+}
+
+html body .cayo-pro-empty {
+    border-color: var(--cayo-border);
+    color: var(--cayo-muted);
+}
+
+html body .cayo-pro-empty a {
+    color: var(--cayo-accent);
+}
+
+html body .cayo-pro-photo img {
+    object-fit: contain;
+}
+
+html body .cayo-pro-results,
+html body .cayo-pro-kicker {
+    color: var(--cayo-muted);
+}
+
+html[data-cayo-theme="dark"] body .cayo-pro-instock {
+    color: #6ee7a0;
+}
+
+html[data-cayo-theme="dark"] body .cayo-pro-outstock {
+    color: #f87171;
+}
+
+@media (max-width: 768px) {
+    html body .cayo-pro-shell {
+        padding: 22px 14px 35px;
+    }
+
+    html body .cayo-pro-heading {
+        gap: 12px;
+    }
+
+    html body .cayo-pro-panel {
+        padding: 16px;
+    }
+
+    html body .cayo-pro-two {
+        grid-template-columns: 1fr;
+    }
+
+    html body .cayo-pro-quote-row {
+        grid-template-columns: minmax(0, 1fr) 85px;
+        gap: 12px;
+    }
+
+    html body .cayo-pro-quote-row > strong {
+        text-align: left;
+    }
+
+    html body .cayo-pro-button {
+        width: 100%;
+    }
+
+    html body .cayo-pro-quote-total {
+        justify-content: space-between;
+        padding: 14px;
+    }
+
+    html body .cayo-pro-quote-total strong {
+        font-size: 21px;
+    }
+}
+
+/* FIN CAYO PRO DISENO UNIFICADO V1 */

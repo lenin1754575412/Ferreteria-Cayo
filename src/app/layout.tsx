@@ -25,6 +25,7 @@ import {
 
 import "./globals.css";
 import "./motion-cayo.css";
+import "../features/cayo-pro/styles.css";
 import "./cayo-theme-unified.css";
 
 export const metadata: Metadata = {
