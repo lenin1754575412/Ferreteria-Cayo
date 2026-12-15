@@ -1,13 +1,12 @@
 import Link from "next/link";
-
 import { Header } from "@/features/navigation";
 import { Footer } from "@/features/layout";
 import { PageHero } from "@/shared/ui";
+import { PackageCheck, FileText, ShieldCheck } from "lucide-react";
 
 export const metadata = {
-  title: "Garantía | Ferretería Cayo",
-  description:
-    "Información general sobre garantías de productos en Ferretería Cayo.",
+  title: "Garant\u00eda",
+  description: "Informaci\u00f3n general sobre garant\u00edas de productos en Ferreter\u00eda Cayo.",
 };
 
 export default function GarantiaPage() {
@@ -16,76 +15,62 @@ export default function GarantiaPage() {
       <Header />
 
       <PageHero
-        eyebrow="INFORMACIÓN"
-        title="Garantía"
-        description="Información general para compras y productos."
+        eyebrow={"INFORMACI\u00d3N"}
+        title={"Garant\u00eda"}
+        description={"Informaci\u00f3n general para compras y productos."}
       />
 
-      <main className="wrap info-page">
+      <main className="wrap info-page cayo-warranty-info">
 
         <section className="info-grid">
 
           <article className="info-card">
-
-            <div className="info-icon">
-              ✅
+            <div className="info-icon" style={{ color: "var(--cayo-accent)" }}>
+              <PackageCheck size={34} />
             </div>
 
-            <h3>
-              Revisa tu producto
-            </h3>
+            <h3>Revisa tu producto</h3>
 
             <p>
-              Comprueba el estado y características del producto
+              Comprueba el estado y caracter&iacute;sticas del producto
               al momento de recibirlo.
             </p>
-
           </article>
 
           <article className="info-card">
-
-            <div className="info-icon">
-              🧾
+            <div className="info-icon" style={{ color: "var(--cayo-accent)" }}>
+              <FileText size={34} />
             </div>
 
-            <h3>
-              Conserva tu comprobante
-            </h3>
+            <h3>Conserva tu comprobante</h3>
 
             <p>
-              Guarda la información relacionada con tu compra
+              Guarda la informaci&oacute;n relacionada con tu compra
               para cualquier consulta posterior.
             </p>
-
           </article>
 
           <article className="info-card">
-
-            <div className="info-icon">
-              🛠️
+            <div className="info-icon" style={{ color: "var(--cayo-accent)" }}>
+              <ShieldCheck size={34} />
             </div>
 
-            <h3>
-              Garantía del fabricante
-            </h3>
+            <h3>Garant&iacute;a del fabricante</h3>
 
             <p>
-              La cobertura y duración pueden variar según
+              La cobertura y duraci&oacute;n pueden variar seg&uacute;n
               el producto y las condiciones del fabricante.
             </p>
-
           </article>
 
         </section>
 
         <section className="payment-warning">
 
-          <strong>
-            Antes de solicitar atención
-          </strong>
+          <strong>Antes de solicitar atenci&oacute;n</strong>
 
           <p>
-            Comunícate con la tienda indicando el producto,
+            Comun&iacute;cate con la tienda indicando el producto,
             la fecha de compra y el inconveniente encontrado.
           </p>
 
@@ -94,21 +79,11 @@ export default function GarantiaPage() {
         <section className="info-contact">
 
           <div>
-
-            <span>
-              ¿Necesitas atención?
-            </span>
-
-            <h2>
-              Contáctanos
-            </h2>
-
+            <span>&iquest;Necesitas atenci&oacute;n?</span>
+            <h2>Cont&aacute;ctanos</h2>
           </div>
 
-          <Link
-            href="/contacto"
-            className="btn"
-          >
+          <Link href="/contacto" className="btn">
             Ir a contacto
           </Link>
 
