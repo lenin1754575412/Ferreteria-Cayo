@@ -1675,3 +1675,131 @@
 }
 
 /* CAYO_TOPBAR_PRO_END */
+
+/* CAYO MOBILE FINAL */
+@media (max-width: 768px) {
+
+    .header {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .headinner {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        grid-template-rows: auto auto !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 12px !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    .logo {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        gap: 7px !important;
+    }
+
+    .logo svg {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    .logo strong {
+        font-size: 29px !important;
+        line-height: 1 !important;
+    }
+
+    .logo small {
+        font-size: 9px !important;
+        letter-spacing: 1.5px !important;
+    }
+
+    .account {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 7px !important;
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    .exploreButton {
+        display: none !important;
+    }
+
+    .cart {
+        min-width: 38px !important;
+        padding: 4px !important;
+    }
+
+    .cart > span {
+        display: none !important;
+    }
+
+    .search {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 44px !important;
+        margin: 0 !important;
+    }
+
+    .search input {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 16px !important;
+    }
+
+    .search button {
+        width: 48px !important;
+        min-width: 48px !important;
+        height: 44px !important;
+    }
+
+    .topinner {
+        min-height: 32px !important;
+        padding: 5px 10px !important;
+        font-size: 10px !important;
+        gap: 6px !important;
+    }
+
+    .navinner {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 5px 8px !important;
+        padding: 7px !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .navinner > a {
+        font-size: 12px !important;
+        padding: 8px 5px !important;
+        min-height: 32px !important;
+    }
+
+    .yellow {
+        font-size: 12px !important;
+        min-height: 36px !important;
+        padding: 8px 12px !important;
+    }
+
+    .menuPanel {
+        max-width: calc(100vw - 24px) !important;
+        max-height: 60dvh !important;
+        overflow-y: auto !important;
+        z-index: 9999 !important;
+    }
+}
+/* FIN CAYO MOBILE FINAL */
+
