@@ -1,13 +1,12 @@
-﻿import Link from "next/link";
-
+import Link from "next/link";
 import { Header } from "@/features/navigation";
 import { Footer } from "@/features/layout";
 import { PageHero } from "@/shared/ui";
+import { Wallet, MessageCircle, ClipboardCheck } from "lucide-react";
 
 export const metadata = {
-  title: "Medios de pago | FerreterÃ­a Cayo",
-  description:
-    "InformaciÃ³n sobre medios de pago disponibles en FerreterÃ­a Cayo.",
+  title: "Medios de pago",
+  description: "Informaci\u00f3n sobre medios de pago en Ferreter\u00eda Cayo.",
 };
 
 export default function MediosPagoPage() {
@@ -26,89 +25,67 @@ export default function MediosPagoPage() {
         <section className="info-grid">
 
           <article className="info-card">
-
-            <div className="info-icon">
-              ðŸ’µ
+            <div className="info-icon" style={{ color: "var(--cayo-accent)" }}>
+              <Wallet size={34} />
             </div>
 
-            <h3>
-              Pago coordinado
-            </h3>
+            <h3>Pago coordinado</h3>
 
             <p>
               Confirma con la tienda el medio de pago disponible
               para tu pedido.
             </p>
-
           </article>
 
           <article className="info-card">
-
-            <div className="info-icon">
-              ðŸ“±
+            <div className="info-icon" style={{ color: "var(--cayo-accent)" }}>
+              <MessageCircle size={34} />
             </div>
 
-            <h3>
-              Consulta por WhatsApp
-            </h3>
+            <h3>Consulta por WhatsApp</h3>
 
             <p>
               Antes de realizar un pago, confirma el monto,
-              productos y datos directamente con FerreterÃ­a Cayo.
+              productos y datos directamente con Ferreter&iacute;a Cayo.
             </p>
-
           </article>
 
           <article className="info-card">
-
-            <div className="info-icon">
-              ðŸ§¾
+            <div className="info-icon" style={{ color: "var(--cayo-accent)" }}>
+              <ClipboardCheck size={34} />
             </div>
 
-            <h3>
-              Confirma tu pedido
-            </h3>
+            <h3>Confirma tu pedido</h3>
 
             <p>
               Verifica que los productos, cantidades y precios
               coincidan antes de completar la compra.
             </p>
-
           </article>
 
         </section>
 
         <section className="payment-warning">
-
-          <strong>
-            Importante
-          </strong>
+          <strong>Importante</strong>
 
           <p>
-            Utiliza Ãºnicamente los medios de pago confirmados
-            directamente por FerreterÃ­a Cayo.
+            Utiliza &uacute;nicamente los medios de pago confirmados
+            directamente por Ferreter&iacute;a Cayo.
           </p>
-
         </section>
 
         <section className="info-contact">
 
           <div>
-
-            <span>
-              Â¿Listo para comprar?
-            </span>
-
-            <h2>
-              Confirma tu pedido
-            </h2>
-
+            <span>&iquest;Listo para comprar?</span>
+            <h2>Confirma tu pedido</h2>
           </div>
 
           <Link
             href="https://wa.me/51992110555"
             className="btn"
             target="_blank"
+            rel="noopener noreferrer"
           >
             WhatsApp Ventas
           </Link>
