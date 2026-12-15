@@ -51,7 +51,7 @@ export function ProductDetail({
           {product.name}
         </h1>
 
-        <p>Categoría: {product.cat} · Precio USD: $ {(product.priceUsd ?? 0).toFixed(2)}</p>
+        <p>Categoría: {product.cat}{typeof product.priceUsd === "number" && Number.isFinite(product.priceUsd) && product.priceUsd > 0 ? ` · Precio USD: $ ${product.priceUsd.toFixed(2)}` : null}</p>
         <p>Peso: {product.weight ?? 0} kg · Dimensiones: {product.dimensions || "Por completar"} · Garantía: {product.warranty || "Por completar"}</p>
         <p className="sku">
           SKU: {product.sku}

@@ -21,7 +21,7 @@ export function ProductPrice({
       <p className="price">
         S/ {price.toFixed(2)}
       </p>
-      {priceUsd !== undefined ? <small>USD $ {priceUsd.toFixed(2)}</small> : null}
+      {typeof priceUsd === "number" && Number.isFinite(priceUsd) && priceUsd > 0 ? <small>USD $ {priceUsd.toFixed(2)}</small> : null}
     </>
   );
 }

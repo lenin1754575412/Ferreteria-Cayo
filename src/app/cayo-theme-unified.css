@@ -1343,3 +1343,71 @@ body:has(.cayo-cart-page) .cayo-quick-trigger {
 
 /* FIN CAYO FLOTANTES COMPACTOS MOVIL */
 
+
+
+/* CAYO CATALOGO FINAL V3 */
+
+html body .catalog .products {
+    align-items: stretch;
+}
+
+html body .catalog .product {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+
+html body .catalog .product > div:last-child {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+html body .catalog .product .product-desc {
+    flex: 1;
+    color: var(--cayo-muted);
+}
+
+html body .catalog .product-brand {
+    color: var(--cayo-muted);
+}
+
+html body .catalog .product-image {
+    background: #ffffff;
+    overflow: hidden;
+}
+
+html body .catalog .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    box-sizing: border-box;
+    padding: 12px;
+}
+
+html body .catalog .product-detail-link {
+    margin-top: 12px;
+}
+
+html[data-cayo-theme="dark"] body .catalog .stock-ok {
+    color: #6ee7a0;
+}
+
+html[data-cayo-theme="dark"] body .catalog .stock-low {
+    color: #fbbf24;
+}
+
+html[data-cayo-theme="dark"] body .catalog .stock-out {
+    color: #f87171;
+}
+
+@media (min-width: 769px) {
+    html body .cayo-scroll-top {
+        bottom: 224px !important;
+        right: 24px !important;
+    }
+}
+
+/* FIN CAYO CATALOGO FINAL V3 */
