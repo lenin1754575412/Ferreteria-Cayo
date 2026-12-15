@@ -1,157 +1,141 @@
-.pagina {
-  min-height: 100vh;
-  background: #f4f6f8;
-  color: #101820;
-}
-
-.contenedor {
-  width: min(1250px, 92%);
-  margin: auto;
-}
-
-.hero {
-  background: linear-gradient(115deg, #061018, #1b303c);
-  padding: 80px 0 100px;
-  color: white;
-}
-
-.ruta {
-  margin-bottom: 45px;
-  color: #cbd5df;
-}
-
-.ruta a {
-  color: #ffc400;
-  text-decoration: none;
-}
-
-.etiqueta {
-  color: #ffbf00;
-  font-weight: 800;
-  letter-spacing: 3px;
-  font-size: 13px;
-}
-
-.hero h1 {
-  max-width: 900px;
-  font-size: clamp(38px, 5vw, 70px);
-  line-height: 1.12;
-  font-weight: 900;
-  margin: 24px 0;
-}
-
-.hero h1 span {
-  color: #ffbf00;
-}
-
-.hero p {
-  max-width: 650px;
-  color: #d1dce4;
-  font-size: 19px;
-  line-height: 1.7;
-}
-
-.boton {
-  display: inline-block;
-  margin-top: 28px;
-  padding: 18px 30px;
-  border-radius: 10px;
-  background: #ffbf00;
-  color: #08131c;
-  font-weight: 800;
-  text-decoration: none;
-  transition: transform .25s;
-}
-
-.boton:hover {
-  transform: translateY(-4px);
+﻿.pagina {
+    background: var(--cayo-bg);
+    color: var(--cayo-text);
 }
 
 .seccion {
-  padding: 80px 0 100px;
+    padding: 32px 0 55px;
 }
 
-.seccion h2 {
-  font-size: clamp(30px, 4vw, 44px);
-  margin: 15px 0;
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
-.intro {
-  color: #64748b;
-  margin-bottom: 35px;
+.encabezado h2 {
+    font-size: clamp(20px, 2.3vw, 30px);
+    margin: 0;
+    color: var(--cayo-text);
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .tarjeta {
-  padding: 32px;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  transition: transform .25s, box-shadow .25s;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border: 1px solid var(--cayo-border);
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: var(--cayo-shadow);
+    transition: border-color .2s, box-shadow .2s;
 }
 
-.tarjeta:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px #00000015;
+.tarjeta:hover,
+.tarjeta:focus-visible {
+    border-color: var(--cayo-yellow);
+    box-shadow: 0 6px 18px #00000018;
 }
 
-.numero {
-  width: 60px;
-  height: 60px;
-  display: grid;
-  place-items: center;
-  background: #fff1b8;
-  color: #151515;
-  border-radius: 12px;
-  font-size: 23px;
-  font-weight: 900;
+.foto {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #ffffff;
 }
 
-.tarjeta h3 {
-  margin: 24px 0 12px;
-  font-size: 22px;
+.contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
 }
 
-.tarjeta p {
-  color: #64748b;
-  line-height: 1.7;
+.contenido h3 {
+    font-size: 21px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+    color: var(--cayo-text);
 }
 
-.tarjeta a {
-  display: inline-block;
-  margin-top: 18px;
-  color: #946900;
-  font-weight: 800;
-  text-decoration: none;
+.contenido p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cayo-muted);
+    flex: 1;
+    margin: 0 0 20px;
+}
+
+.enlace {
+    color: var(--cayo-accent);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
 }
 
 @media (max-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+    .seccion {
+        padding: 20px 0 35px;
+    }
 
-  .hero {
-    padding: 50px 0 70px;
-  }
+    .encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
 
-  .tarjeta {
-    padding: 25px;
-  }
+    .grid {
+        gap: 12px;
+    }
+
+    .foto {
+        height: 115px;
+    }
+
+    .contenido {
+        padding: 13px;
+    }
+
+    .contenido h3 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .contenido p {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .enlace {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 340px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boton, .tarjeta {
-    transition: none;
-  }
+    .tarjeta {
+        transition: none;
+    }
 }
