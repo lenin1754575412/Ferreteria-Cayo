@@ -1411,3 +1411,103 @@ html[data-cayo-theme="dark"] body .catalog .stock-out {
 }
 
 /* FIN CAYO CATALOGO FINAL V3 */
+
+/* CAYO MEDIOS DE PAGO UNIFICADO */
+
+html body .cayo-payment-info .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+html body .cayo-payment-info .info-card {
+    background: var(--cayo-surface);
+    color: var(--cayo-text);
+    border: 1px solid var(--cayo-border);
+    border-radius: 12px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+html body .cayo-payment-info .info-card:hover {
+    transform: none;
+    border-color: var(--cayo-yellow);
+}
+
+html body .cayo-payment-info .info-card h3 {
+    color: var(--cayo-text);
+    font-size: 20px;
+}
+
+html body .cayo-payment-info .info-card p {
+    color: var(--cayo-muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html body .cayo-payment-info .payment-warning {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--cayo-secondary);
+    border: 1px solid var(--cayo-border);
+    border-left: 4px solid var(--cayo-yellow);
+    border-radius: 10px;
+}
+
+html body .cayo-payment-info .payment-warning strong {
+    color: var(--cayo-accent);
+}
+
+html body .cayo-payment-info .payment-warning p {
+    color: var(--cayo-muted);
+}
+
+html body .cayo-payment-info .info-contact {
+    background: var(--cayo-surface);
+    border: 1px solid var(--cayo-border);
+    color: var(--cayo-text);
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: 12px;
+}
+
+html body .cayo-payment-info .info-contact h2 {
+    color: var(--cayo-text);
+    font-size: 26px;
+}
+
+html body .cayo-payment-info .info-contact span {
+    color: var(--cayo-accent);
+}
+
+@media (max-width: 768px) {
+    html body .cayo-payment-info .info-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    html body .cayo-payment-info .info-card {
+        padding: 18px;
+    }
+
+    html body .cayo-payment-info .info-card h3 {
+        font-size: 18px;
+    }
+
+    html body .cayo-payment-info .info-contact {
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    html body .cayo-payment-info .info-contact .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* FIN CAYO MEDIOS DE PAGO UNIFICADO */
+

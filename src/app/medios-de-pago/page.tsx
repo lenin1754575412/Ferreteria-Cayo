@@ -1,13 +1,13 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { Header } from "@/features/navigation";
 import { Footer } from "@/features/layout";
 import { PageHero } from "@/shared/ui";
 
 export const metadata = {
-  title: "Medios de pago | Ferretería Cayo",
+  title: "Medios de pago | FerreterÃ­a Cayo",
   description:
-    "Información sobre medios de pago disponibles en Ferretería Cayo.",
+    "InformaciÃ³n sobre medios de pago disponibles en FerreterÃ­a Cayo.",
 };
 
 export default function MediosPagoPage() {
@@ -21,14 +21,14 @@ export default function MediosPagoPage() {
         description="Consulta las opciones disponibles antes de confirmar tu pedido."
       />
 
-      <main className="wrap info-page">
+      <main className="wrap info-page cayo-payment-info">
 
         <section className="info-grid">
 
           <article className="info-card">
 
             <div className="info-icon">
-              💵
+              ðŸ’µ
             </div>
 
             <h3>
@@ -45,7 +45,7 @@ export default function MediosPagoPage() {
           <article className="info-card">
 
             <div className="info-icon">
-              📱
+              ðŸ“±
             </div>
 
             <h3>
@@ -54,7 +54,7 @@ export default function MediosPagoPage() {
 
             <p>
               Antes de realizar un pago, confirma el monto,
-              productos y datos directamente con Ferretería Cayo.
+              productos y datos directamente con FerreterÃ­a Cayo.
             </p>
 
           </article>
@@ -62,7 +62,7 @@ export default function MediosPagoPage() {
           <article className="info-card">
 
             <div className="info-icon">
-              🧾
+              ðŸ§¾
             </div>
 
             <h3>
@@ -85,8 +85,8 @@ export default function MediosPagoPage() {
           </strong>
 
           <p>
-            Utiliza únicamente los medios de pago confirmados
-            directamente por Ferretería Cayo.
+            Utiliza Ãºnicamente los medios de pago confirmados
+            directamente por FerreterÃ­a Cayo.
           </p>
 
         </section>
@@ -96,7 +96,7 @@ export default function MediosPagoPage() {
           <div>
 
             <span>
-              ¿Listo para comprar?
+              Â¿Listo para comprar?
             </span>
 
             <h2>
