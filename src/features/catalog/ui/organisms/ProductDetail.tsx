@@ -52,10 +52,18 @@ export function ProductDetail({
         </h1>
 
         <p>Categoría: {product.cat}{typeof product.priceUsd === "number" && Number.isFinite(product.priceUsd) && product.priceUsd > 0 ? ` · Precio USD: $ ${product.priceUsd.toFixed(2)}` : null}</p>
-        <p>Peso: {product.weight ?? 0} kg · Dimensiones: {product.dimensions || "Por completar"} · Garantía: {product.warranty || "Por completar"}</p>
-        <p className="sku">
-          SKU: {product.sku}
-        </p>
+        {typeof product.weight === "number" && product.weight > 0 && (
+  <p>Peso: {product.weight} kg</p>
+)}
+
+{product.dimensions && product.dimensions.trim() && !/por completar|pendiente/i.test(product.dimensions) && (
+  <p>Dimensiones: {product.dimensions}</p>
+)}
+
+{product.warranty && product.warranty.trim() && !/por completar|pendiente/i.test(product.warranty) && (
+  <p>Garantía: {product.warranty}</p>
+)}
+        {product.sku && !/[\/\\]|\.(jpg|jpeg|png|webp)/i.test(product.sku) && (<p className="sku">SKU: {product.sku}</p>)}
 
         <div className="detail-price">
 
@@ -114,7 +122,7 @@ export function ProductDetail({
 
             {Object.entries(
               product.specs
-            ).map(
+            ).filter(([key, value]) => !/por completar|pendiente/i.test(String(value)) && !(key.toLowerCase() === "sku" && /[\/\\]|\.(jpg|jpeg|png|webp)/i.test(String(value)))).map(
               ([key, value]) => (
                 <div
                   key={key}
