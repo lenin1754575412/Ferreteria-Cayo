@@ -1461,7 +1461,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1559,7 +1559,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1657,7 +1657,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1755,7 +1755,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1796,7 +1796,7 @@ body {
     box-shadow;
 }
 
-/* cada uno se anima un poquito despuÃƒÆ’Ã‚©s */
+/* cada uno se anima un poquito despuÃƒÆ’Ã†â€™Ãƒâ€šÂ©s */
 
 .benefits-wave .benefit-item:nth-child(1) {
   animation-delay: 0s !important;
@@ -1908,7 +1908,7 @@ body {
   }
 }
 
-/* check con pequeÃƒÆ’Ã‚Â±o movimiento tambiÃƒÆ’Ã‚©n */
+/* check con pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o movimiento tambiÃƒÆ’Ã†â€™Ãƒâ€šÂ©n */
 .benefits-wave .benefit-check {
   display: inline-block;
   animation: checkLateralCayo 1.6s ease-in-out infinite !important;
@@ -1984,7 +1984,7 @@ body {
   animation-delay: .45s;
 }
 
-/* animaciÃƒÂ³n derecha - izquierda */
+/* animaciÃƒÆ’Ã‚Â³n derecha - izquierda */
 @keyframes moverLadosCayo {
   0%   { transform: translateX(0); }
   20%  { transform: translateX(10px); }
@@ -4209,7 +4209,7 @@ body {
 }
 
 
-/* CATEGORÍAS */
+/* CATEGORÃAS */
 
 .cayo-cart-categories {
   padding-top: 10px;
@@ -4559,13 +4559,13 @@ body {
 
 /* ==========================================================
    FIX-MENU-MOVIL-TOUCH-CAYO
-   Productos / Construcción / Pinturas por toque
+   Productos / ConstrucciÃ³n / Pinturas por toque
 ========================================================== */
 
 @media (max-width: 760px) {
 
   /*
-    En móvil no usamos hover/focus para mostrar el menú.
+    En mÃ³vil no usamos hover/focus para mostrar el menÃº.
     La clase is-open la controla React.
   */
 
@@ -6526,3 +6526,68 @@ nextjs-portal {
         transition: none;
     }
 }
+
+
+/* CAYO - Correccion visual del catalogo */
+
+.products-layout {
+    align-items: start !important;
+    grid-template-columns: 235px minmax(0, 1fr);
+    padding-bottom: 48px !important;
+    gap: 30px;
+}
+
+.products-layout > * {
+    min-width: 0;
+}
+
+.products-layout .catalog {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (min-width: 1024px) {
+    .products-layout > aside,
+    .products-layout .filters {
+        position: sticky !important;
+        top: 20px !important;
+        align-self: start !important;
+        height: fit-content !important;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+.products-layout .products {
+    gap: 22px;
+}
+
+@media (max-width: 1023px) {
+    .products-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding-bottom: 32px !important;
+        gap: 20px;
+    }
+
+    .products-layout > aside,
+    .products-layout .filters {
+        position: static !important;
+        max-height: none;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .products-layout {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        padding-bottom: 28px !important;
+    }
+
+    .products-layout .products {
+        gap: 12px;
+    }
+}
+
+/* FIN CAYO - Correccion visual del catalogo */
