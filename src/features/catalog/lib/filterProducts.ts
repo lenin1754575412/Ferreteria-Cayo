@@ -8,6 +8,7 @@ export type CatalogSearchParams = {
   ordenar?: string;
   stock?: string;
   ofertas?: string;
+  pagina?: string;
 };
 
 export function normalize(value: unknown) {

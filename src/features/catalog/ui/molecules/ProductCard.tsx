@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FavoriteButton } from "./FavoriteButton";
 
 import type {
   Product
@@ -23,7 +24,8 @@ export function ProductCard({
 }) {
 
   return (
-    <article className="product">
+    <article className="product cayo-favorite-card">
+      <FavoriteButton id={product.id} />
 
       <Link
         href={`/productos/${product.slug}`}
@@ -49,9 +51,7 @@ export function ProductCard({
           {product.cat}
         </p>
 
-        <p className="product-brand">
-          {product.brand}
-        </p>
+        {product.brand && product.brand.trim().toLowerCase() !== "cayo" && <p className="product-brand">{product.brand}</p>}
 
         <Link
           href={`/productos/${product.slug}`}

@@ -22,7 +22,7 @@ type CartContextType = {
   items: CartItem[];
   count: number;
   subtotal: number;
-  addItem: (product: Product) => void;
+  addItem: (product: Product, quantity?: number) => void;
   removeItem: (id: string) => void;
   setQuantity: (
     id: string,
@@ -72,8 +72,8 @@ export function CartProvider({
     );
   }, [items, loaded]);
 
-  function addItem(product: Product) {
-    if (product.stock <= 0) return;
+  function addItem(product: Product, quantity = 1) {
+    if (product.stock <= 0 || !Number.isSafeInteger(quantity) || quantity < 1) return;
 
     setItems((current) => {
       const item =
@@ -88,7 +88,7 @@ export function CartProvider({
             ? {
                 ...value,
                 quantity: Math.min(
-                  value.quantity + 1,
+                  value.quantity + quantity,
                   product.stock
                 )
               }
@@ -100,7 +100,7 @@ export function CartProvider({
         ...current,
         {
           product,
-          quantity: 1
+          quantity: Math.min(quantity, product.stock)
         }
       ];
     });

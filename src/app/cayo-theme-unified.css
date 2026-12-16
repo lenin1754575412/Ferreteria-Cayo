@@ -2025,3 +2025,103 @@ html[data-cayo-theme="dark"] body .cayo-pro-outstock {
 }
 
 /* FIN CAYO PRO DISENO UNIFICADO V1 */
+
+
+/* CAYO RELATED PRODUCTS FINAL */
+
+html body .cayo-product-detail-page {
+    padding-bottom: 56px !important;
+}
+
+.cayo-product-detail-page > .section-head {
+    margin: 28px 0 24px !important;
+}
+
+html body .cayo-product-detail-page > .products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.cayo-product-detail-page .products .product {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    border-radius: 14px;
+}
+
+.cayo-product-detail-page .products .product > div:last-child {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+    min-width: 0;
+}
+
+.cayo-product-detail-page .product-desc {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.cayo-product-detail-page .product-image {
+    height: 210px;
+    background: #ffffff;
+}
+
+.cayo-product-detail-page .product-image img {
+    object-fit: contain !important;
+    padding: 12px;
+}
+
+.cayo-product-detail-page .product-btn {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.cayo-product-detail-page .product-detail-link {
+    margin-top: 14px;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+html[data-cayo-theme="dark"] .cayo-product-detail-page .stock-ok {
+    color: #6ee7a0 !important;
+}
+
+html[data-cayo-theme="dark"] .cayo-product-detail-page .stock-low {
+    color: #fbbf24 !important;
+}
+
+@media (max-width: 1100px) {
+    html body .cayo-product-detail-page > .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    html body .cayo-product-detail-page > .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    html body .cayo-product-detail-page {
+        padding-bottom: 36px !important;
+    }
+
+    .cayo-product-detail-page .product-image {
+        height: 160px;
+    }
+}
+
+@media (max-width: 440px) {
+    html body .cayo-product-detail-page > .products {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* FIN CAYO RELATED PRODUCTS FINAL */

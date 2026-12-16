@@ -1,5 +1,9 @@
 "use client";
 
+import { DetailGallery } from "../molecules/DetailGallery";
+import { FavoriteButton } from "../molecules/FavoriteButton";
+import Link from "next/link";
+
 import {
   MessageCircle,
   PackageCheck
@@ -31,15 +35,7 @@ export function ProductDetail({
   return (
     <div className="product-detail">
 
-      <div className="product-detail-image">
-        <div className="product-gallery">{(product.images || []).slice(1).map((src,index)=><img key={index} src={src} alt={`${product.name} vista ${index+2}`} />)}</div>
-
-        <img
-          src={product.img}
-          alt={product.name}
-        />
-
-      </div>
+      <DetailGallery key={product.id} product={product} />
 
       <div className="product-detail-info">
 
@@ -99,9 +95,8 @@ export function ProductDetail({
             : "Agotado"}
         </p>
 
-        <AddToCartButton
-          product={product}
-        />
+        <AddToCartButton product={product} withQuantity />
+        <div className="cayo-favorite-row"><FavoriteButton id={product.id}/><Link href="/favoritos">Mis favoritos</Link></div>
 
         <a
           className="btn btn-whatsapp"

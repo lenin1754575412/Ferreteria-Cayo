@@ -1,4 +1,5 @@
 export const dynamic="force-dynamic";
+import Link from "next/link";
 import {
   Header
 } from "@/features/navigation";
@@ -35,6 +36,20 @@ export default async function Productos(
       products,
       searchParams
     );
+
+  const pageSize = 24;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const requested = Number(searchParams.pagina);
+  const page = Number.isSafeInteger(requested) && requested >= 1 ? Math.min(requested, pageCount) : 1;
+  const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
+  function pageHref(target: number) {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(searchParams)) {
+      if (key !== 'pagina' && typeof value === 'string' && value) query.set(key, value);
+    }
+    if (target > 1) query.set('pagina', String(target));
+    return '/productos' + (query.size ? '?' + query.toString() : '');
+  }
 
   const title =
     searchParams.ofertas === "1"
@@ -99,10 +114,13 @@ export default async function Productos(
         />
 
         <section className="catalog">
-
-          <ProductGrid
-            products={filtered}
-          />
+          <div className="cayo-catalog-tools"><Link href="/favoritos">♥ Mis favoritos</Link>{filtered.length > 0 && <span>Página {page} de {pageCount}</span>}</div>
+          <ProductGrid products={visible} />
+          {pageCount > 1 && <nav className="cayo-pagination" aria-label="Páginas del catálogo">
+            {page > 1 && <Link href={pageHref(page-1)}>Anterior</Link>}
+            {Array.from({length:pageCount},(_,i)=>i+1).filter(n=>n===1||n===pageCount||Math.abs(n-page)<=2).map(n=><Link key={n} href={pageHref(n)} aria-current={n===page?"page":undefined}>{n}</Link>)}
+            {page < pageCount && <Link href={pageHref(page+1)}>Siguiente</Link>}
+          </nav>}
 
           {filtered.length === 0 ? (
             <div className="empty">

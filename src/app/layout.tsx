@@ -27,10 +27,11 @@ import "./globals.css";
 import "./motion-cayo.css";
 import "../features/cayo-pro/styles.css";
 import "./cayo-theme-unified.css";
+import "./cayo-product-enhancements.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ferreteria-cayo.vercel.app"),
-  verification: { google: "TU_CODIGO_AQUI" },
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   title: {
     default:
       "Ferretería Cayo",

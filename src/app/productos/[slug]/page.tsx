@@ -1,4 +1,6 @@
 export const dynamic="force-dynamic";
+import type { Metadata } from "next";
+import Link from "next/link";
 import {
   notFound
 } from "next/navigation";
@@ -23,6 +25,15 @@ import {
   getCatalogProducts,
   getProductBySlug
 } from "@/features/catalog/server/product.repository";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { title: 'Producto no encontrado', robots: { index: false } };
+  const description = product.description.slice(0, 160);
+  const url = '/productos/' + encodeURIComponent(product.slug);
+  return { title: product.name, description, alternates: { canonical: url }, openGraph: { title: product.name, description, url, images: product.img ? [{ url: product.img, alt: product.name }] : [] } };
+}
 
 export default async function ProductPage(
   props: {
@@ -61,11 +72,11 @@ export default async function ProductPage(
 
       <div className="crumb">
         <div className="wrap">
-          Inicio / Productos / {product.name}
+          <Link href="/">Inicio</Link> / <Link href="/productos">Productos</Link> / {product.name}
         </div>
       </div>
 
-      <main className="wrap">
+      <main className="wrap cayo-product-detail-page">
 
         <ProductDetail
           product={product}
