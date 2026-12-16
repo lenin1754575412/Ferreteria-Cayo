@@ -43,9 +43,11 @@ export function ProductDetail({
 
       <div className="product-detail-info">
 
-        <p className="product-brand">
-          {product.brand}
-        </p>
+        {product.brand && product.brand.trim().toLowerCase() !== "cayo" ? (
+    <p className="product-brand">
+        {product.brand}
+    </p>
+) : null}
 
         <h1>
           {product.name}
@@ -125,9 +127,10 @@ export function ProductDetail({
             ).filter(([key, value]) => !/por completar|pendiente/i.test(String(value)) && !(key.toLowerCase() === "sku" && /[\/\\]|\.(jpg|jpeg|png|webp)/i.test(String(value)))).map(
               ([key, value]) => (
                 <div
-                  key={key}
-                  className="spec-row"
-                >
+    key={key}
+    className="spec-row"
+    hidden={/^(marca|brand)$/i.test(key.trim()) && String(value).trim().toLowerCase() === "cayo"}
+>
                   <b>
                     {key}
                   </b>
