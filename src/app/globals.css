@@ -1461,7 +1461,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1559,7 +1559,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1657,7 +1657,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1755,7 +1755,7 @@ body {
   background: #fff4c4;
 }
 
-/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o en celular */
+/* Movimiento mas pequeÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±o en celular */
 
 @media(max-width: 600px) {
 
@@ -1796,7 +1796,7 @@ body {
     box-shadow;
 }
 
-/* cada uno se anima un poquito despuÃƒÆ’Ã†â€™Ãƒâ€šÂ©s */
+/* cada uno se anima un poquito despuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ã‚Â©s */
 
 .benefits-wave .benefit-item:nth-child(1) {
   animation-delay: 0s !important;
@@ -1908,7 +1908,7 @@ body {
   }
 }
 
-/* check con pequeÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±o movimiento tambiÃƒÆ’Ã†â€™Ãƒâ€šÂ©n */
+/* check con pequeÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±o movimiento tambiÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ã‚Â©n */
 .benefits-wave .benefit-check {
   display: inline-block;
   animation: checkLateralCayo 1.6s ease-in-out infinite !important;
@@ -1984,7 +1984,7 @@ body {
   animation-delay: .45s;
 }
 
-/* animaciÃƒÆ’Ã‚Â³n derecha - izquierda */
+/* animaciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n derecha - izquierda */
 @keyframes moverLadosCayo {
   0%   { transform: translateX(0); }
   20%  { transform: translateX(10px); }
@@ -4209,7 +4209,7 @@ body {
 }
 
 
-/* CATEGORÃAS */
+/* CATEGORÃƒÂAS */
 
 .cayo-cart-categories {
   padding-top: 10px;
@@ -4559,13 +4559,13 @@ body {
 
 /* ==========================================================
    FIX-MENU-MOVIL-TOUCH-CAYO
-   Productos / ConstrucciÃ³n / Pinturas por toque
+   Productos / ConstrucciÃƒÂ³n / Pinturas por toque
 ========================================================== */
 
 @media (max-width: 760px) {
 
   /*
-    En mÃ³vil no usamos hover/focus para mostrar el menÃº.
+    En mÃƒÂ³vil no usamos hover/focus para mostrar el menÃƒÂº.
     La clase is-open la controla React.
   */
 
@@ -7047,3 +7047,276 @@ body:has(.cayo-unified-header) .cayo-quick-trigger {
   display: none !important;
 }
 /* END_CAYO_SHARED_HEADER */
+
+/* CAYO_ANIMACIONES_PREVIEW */
+
+@keyframes cayoEntrada {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cayoFlotar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+@keyframes cayoBrillo {
+  0%, 100% {
+    box-shadow: 0 0 8px #ffbf0015;
+  }
+  50% {
+    box-shadow: 0 0 30px #ffbf0040;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .cayo-cart-empty,
+  .cayo-cart-summary,
+  .cayo-cart-hero-inner,
+  .cayo-catalog-heading,
+  [class*="cayo-modern_heroContent"] {
+    animation: cayoEntrada .65s ease both;
+  }
+
+  .cayo-cart-summary {
+    animation-delay: .15s;
+  }
+
+  .cayo-cart-empty-icon {
+    animation: cayoFlotar 3s ease-in-out infinite;
+  }
+
+  .product,
+  .subcard,
+  .cayo-cart-category-card,
+  .cayo-cart-trust > div,
+  [class*="cayo-modern_categories"] > a,
+  [class*="cayo-modern_product__"] {
+    transition: translate .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+  }
+
+  @media (hover: hover) {
+    .product:hover,
+    .subcard:hover,
+    .cayo-cart-category-card:hover,
+    .cayo-cart-trust > div:hover,
+    [class*="cayo-modern_categories"] > a:hover {
+      translate: 0 -5px;
+      border-color: #ffbf00;
+      box-shadow: 0 10px 25px #ffbf0020;
+    }
+
+    .product-image img,
+    .subcard img {
+      transition: scale .35s ease;
+    }
+
+    .product:hover .product-image img,
+    .subcard:hover img {
+      scale: 1.05;
+    }
+  }
+
+  .cayo-cart-primary-button,
+  .cayo-cart-summary-button {
+    animation: cayoBrillo 4s ease-in-out infinite;
+  }
+
+  main button:active,
+  main .btn:active {
+    scale: .97;
+  }
+
+  @supports (animation-timeline: view()) {
+    .cayo-cart-categories,
+    .cayo-cart-help,
+    .product,
+    .subcard {
+      animation: cayoEntrada linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* FIN_CAYO_ANIMACIONES_PREVIEW */
+
+
+
+/* CAYO_CARRITO_PREMIUM */
+
+.cayo-cart-page .cayo-cart-hero {
+  padding: 24px 0 !important;
+}
+
+.cayo-cart-page .cayo-cart-hero-inner {
+  align-items: center;
+  gap: 16px;
+}
+
+.cayo-cart-page .cayo-cart-hero h1 {
+  font-size: clamp(28px, 3vw, 36px) !important;
+  margin: 6px 0 8px !important;
+}
+
+.cayo-cart-page .cayo-cart-hero p {
+  font-size: 14px !important;
+}
+
+.cayo-cart-page .cayo-cart-main {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 20px;
+  padding-top: 24px !important;
+  padding-bottom: 32px !important;
+}
+
+.cayo-cart-page .cayo-cart-empty {
+  min-height: 0 !important;
+  padding: 28px 24px !important;
+  border-radius: 16px !important;
+}
+
+.cayo-cart-page .cayo-cart-empty-icon {
+  width: 78px !important;
+  height: 78px !important;
+  margin-bottom: 16px !important;
+  background: linear-gradient(135deg, #ffe477, #ffb900);
+  animation: none !important;
+}
+
+.cayo-cart-page .cayo-cart-empty-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.cayo-cart-page .cayo-cart-empty-label {
+  display: none;
+}
+
+.cayo-cart-page .cayo-cart-empty h2 {
+  font-size: clamp(24px, 2.5vw, 32px) !important;
+  margin: 8px 0 !important;
+}
+
+.cayo-cart-page .cayo-cart-empty > p {
+  font-size: 14px !important;
+  line-height: 1.55;
+  max-width: 480px;
+}
+
+.cayo-cart-page .cayo-cart-empty-actions {
+  margin-top: 20px !important;
+}
+
+.cayo-cart-page .cayo-cart-trust {
+  margin-top: 20px !important;
+  padding-top: 0 !important;
+}
+
+.cayo-cart-page .cayo-cart-trust > div {
+  padding: 12px !important;
+  border-radius: 10px;
+}
+
+.cayo-cart-page .cayo-cart-summary {
+  padding: 20px !important;
+  border-radius: 16px !important;
+}
+
+.cayo-cart-page .cayo-cart-summary-head {
+  margin-bottom: 10px !important;
+}
+
+.cayo-cart-page .cayo-cart-summary-head h3 {
+  font-size: 23px !important;
+}
+
+.cayo-cart-page .cayo-cart-summary-count {
+  display: none;
+}
+
+.cayo-cart-page .cayo-cart-summary-line {
+  padding: 10px 0 !important;
+}
+
+.cayo-cart-page .cayo-cart-summary-total {
+  padding: 16px 0 !important;
+}
+
+.cayo-cart-page .cayo-cart-summary-total > strong {
+  font-size: 24px;
+}
+
+.cayo-cart-page .cayo-cart-summary-info {
+  display: none;
+}
+
+.cayo-cart-page .cayo-cart-primary-button,
+.cayo-cart-page .cayo-cart-secondary-button,
+.cayo-cart-page .cayo-cart-summary-button,
+.cayo-cart-page .cayo-cart-whatsapp {
+  min-height: 44px !important;
+  font-size: 14px !important;
+  border-radius: 10px;
+  animation: none !important;
+}
+
+.cayo-cart-page .cayo-cart-categories {
+  padding-top: 8px !important;
+  padding-bottom: 24px !important;
+  animation: none !important;
+}
+
+.cayo-cart-page .cayo-cart-category-card {
+  min-height: 150px !important;
+  padding: 20px !important;
+}
+
+.cayo-cart-page .cayo-cart-section-heading h2 {
+  font-size: 26px !important;
+}
+
+.cayo-cart-page .cayo-cart-help {
+  padding: 22px !important;
+  animation: none !important;
+}
+
+.cayo-cart-page .cayo-cart-help-wrap {
+  padding-bottom: 36px !important;
+}
+
+@media (max-width: 900px) {
+  .cayo-cart-page .cayo-cart-main {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .cayo-cart-page .cayo-cart-empty {
+    padding: 22px 16px !important;
+  }
+
+  .cayo-cart-page .cayo-cart-trust {
+    grid-template-columns: 1fr;
+  }
+
+  .cayo-cart-page .cayo-cart-hero {
+    padding: 18px 0 !important;
+  }
+
+  .cayo-cart-page .cayo-cart-summary {
+    padding: 18px !important;
+  }
+}
+
+/* FIN_CAYO_CARRITO_PREMIUM */
