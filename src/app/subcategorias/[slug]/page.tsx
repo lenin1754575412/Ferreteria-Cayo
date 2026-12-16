@@ -10,7 +10,7 @@ import {
   CategoryGrid,
   ProductGrid,
   categoryFromSlug,
-  makeProducts,
+  filterProducts,
   makeSubcategories,
   type CategoryGridItem,
 } from "@/features/catalog";
@@ -18,6 +18,10 @@ import {
 import {
   PageHero,
 } from "@/shared/ui";
+import { getCatalogProducts } from "@/features/catalog/server/product.repository";
+import { getSubcategoryCards } from "@/features/catalog/lib/subcategoryProducts";
+
+export const dynamic = "force-dynamic";
 
 export default async function SubcategoryPage(
   props: {
@@ -38,19 +42,8 @@ export default async function SubcategoryPage(
       title
     );
 
-  const products =
-    makeProducts(
-      title
-    );
-
-  const categoryItems: CategoryGridItem[] =
-    subcategories.map(
-      (item) => ({
-        title: item.title,
-        image: item.img,
-        href: item.href,
-      })
-    );
+  const products = filterProducts(await getCatalogProducts(), { categoria: title });
+  const categoryItems: CategoryGridItem[] = getSubcategoryCards(title, products, subcategories);
 
   return (
     <>
@@ -72,14 +65,12 @@ export default async function SubcategoryPage(
 
       <main className="wrap">
 
-        <h2 className="title small-title">
-          Explora {title}
-        </h2>
-
-        <CategoryGrid
-          items={categoryItems}
-          compact
-        />
+        {categoryItems.length > 0 && (
+          <>
+            <h2 className="title small-title">Explora {title}</h2>
+            <CategoryGrid items={categoryItems} compact />
+          </>
+        )}
 
         <div className="section-head deals-head">
 

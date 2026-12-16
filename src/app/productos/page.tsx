@@ -54,7 +54,7 @@ export default async function Productos(
   const title =
     searchParams.ofertas === "1"
       ? "Ofertas"
-      : searchParams.categoria ||
+      : searchParams.subcategoria || searchParams.categoria ||
         (
           searchParams.q
             ? `Resultados para “${searchParams.q}”`
@@ -106,6 +106,7 @@ export default async function Productos(
           products={products}
           q={searchParams.q}
           categoria={searchParams.categoria}
+          subcategoria={searchParams.subcategoria}
           marca={searchParams.marca}
           precio={searchParams.precio}
           ordenar={searchParams.ordenar}

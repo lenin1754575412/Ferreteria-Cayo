@@ -1,8 +1,10 @@
 import type { Product } from "../data/store";
+import { matchesSubcategory } from "./subcategoryProducts";
 
 export type CatalogSearchParams = {
   q?: string;
   categoria?: string;
+  subcategoria?: string;
   marca?: string;
   precio?: string;
   ordenar?: string;
@@ -29,6 +31,7 @@ export function filterProducts(
 
   const result = products.filter(product => {
     if (product.active === false) return false;
+    if (params.subcategoria && !matchesSubcategory(product, params.subcategoria)) return false;
 
     const text = normalize([
       product.name,

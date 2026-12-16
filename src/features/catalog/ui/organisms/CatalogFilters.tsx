@@ -19,6 +19,7 @@ type Props = {
   products?: Product[];
   q?: string;
   categoria?: string;
+  subcategoria?: string;
   marca?: string;
   precio?: string;
   ordenar?: string;
@@ -36,13 +37,16 @@ export function CatalogFilters(props: Props) {
   const [stock, setStock] = useState(Boolean(props.stock));
   const [offers, setOffers] = useState(Boolean(props.ofertas));
 
+  const chosenSubcategory = category === (props.categoria ?? "") ? props.subcategoria : undefined;
+
   const categories = Array.from(
     new Set(products.map(p => p.cat).filter(Boolean))
   ).sort((a, b) => a.localeCompare(b, "es"));
 
   const categoryProducts = filterProducts(products, {
     q: props.q,
-    categoria: category
+    categoria: category,
+    subcategoria: chosenSubcategory
   });
 
   const brands = Array.from(
@@ -52,6 +56,7 @@ export function CatalogFilters(props: Props) {
   const available = filterProducts(products, {
     q: props.q,
     categoria: category,
+    subcategoria: chosenSubcategory,
     marca: brand,
     stock: stock ? "1" : "",
     ofertas: offers ? "1" : ""
@@ -72,6 +77,16 @@ export function CatalogFilters(props: Props) {
 
         {props.q && (
           <input type="hidden" name="q" value={props.q} />
+        )}
+
+        {chosenSubcategory && (
+          <>
+            <input type="hidden" name="subcategoria" value={chosenSubcategory} />
+            <p>Subcategoría: <strong>{chosenSubcategory}</strong></p>
+            <a className="clear-filter" href={"/productos?" + new URLSearchParams({ categoria: category }).toString()}>
+              Ver toda la categoría
+            </a>
+          </>
         )}
 
         <label htmlFor="cayo-category">Categoría</label>
