@@ -1,5 +1,5 @@
-import WhatsAppFloat from "./WhatsAppFloat";
-import CayoChat from "@/features/assistant/CayoChat";
+import CayoFloatingHelp from "./CayoFloatingHelp";
+
 import "./cayo-animaciones.css";
 import MotionEngine from "@/features/motion-cayo/MotionEngine";
 import QuickNavigation from "@/features/motion-cayo/QuickNavigation";
@@ -67,7 +67,7 @@ export default function RootLayout({
         
 
               <CookieBanner />
-              <CayoChat /><WhatsAppFloat /></body>
+              <CayoFloatingHelp /></body>
     </html>
   );
 }

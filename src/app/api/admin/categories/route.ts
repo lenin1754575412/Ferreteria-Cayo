@@ -1,6 +1,6 @@
 ﻿import { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
-import { api, handle } from "@/server/service";
+import { api, handle, useNeonCommerce } from "@/server/service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET(r: NextRequest) {
   return handle(r, async (user) => {
     api.requireRole(user, ["admin"]);
+    if (useNeonCommerce) return { categories: await api.categoriesList(user) };
     const db = await api.database();
 
     const categories = api.all(db, `
@@ -26,6 +27,7 @@ async function save(r: NextRequest, editing: boolean) {
   return handle(r, async (user, body) => {
     api.requireRole(user, ["admin"]);
 
+    if (useNeonCommerce) return api.saveCategory(body, user, editing);
     const name = String(body.name ?? "").trim();
     const id = String(body.id ?? "");
 
@@ -80,6 +82,7 @@ export async function DELETE(r: NextRequest) {
     api.requireRole(user, ["admin"]);
 
     const id = r.nextUrl.searchParams.get("id");
+    if (useNeonCommerce) return api.deleteCategory(id, user);
     const db = await api.database();
 
     return api.txn(db, () => {

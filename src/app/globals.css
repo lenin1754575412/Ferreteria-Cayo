@@ -7040,3 +7040,10 @@ nextjs-portal {
 }
 
 /* FIN CAYO DETAIL COMPACT */
+
+/* CAYO_SHARED_HEADER: evitar controles duplicados */
+body:has(.cayo-unified-header) .cayo-account-standalone,
+body:has(.cayo-unified-header) .cayo-quick-trigger {
+  display: none !important;
+}
+/* END_CAYO_SHARED_HEADER */

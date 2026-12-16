@@ -2,12 +2,15 @@ import * as neonCatalog from './neon-catalog';
 import { trustedOrigin } from './request-security';
 import * as neonAuth from './neon-auth';
 import engine from './engine.cjs';
+import commerce from './neon-commerce.cjs';
 import { NextRequest, NextResponse } from 'next/server';
 // Vercel has a read-only deployment filesystem. Keep the static repository
 // catalogue available while the remaining SQLite modules are migrated to Neon.
 const unavailable = async (..._args: any[]) => {
  throw new (engine as any).AppError('Este modulo requiere migracion a PostgreSQL. No se guardaran datos temporalmente.',503);
 };
+const useNeon = process.env.VERCEL === '1' || process.env.CAYO_USE_NEON === '1';
+export const useNeonCommerce = useNeon && process.env.CAYO_NEON_COMMERCE === '1';
 const cloudApi = {
  ...(engine as any),
  ...neonAuth,
@@ -21,9 +24,10 @@ const cloudApi = {
  discounts: unavailable,
  saveDiscount: unavailable,
  collectDiscount: unavailable,
- setup: unavailable
+ setup: unavailable,
+ ...(useNeonCommerce ? commerce : {})
 };
-export const api = (process.env.VERCEL === '1' ? cloudApi : engine) as any;
+export const api = (useNeon ? cloudApi : engine) as any;
 export async function userFrom(request: NextRequest) { return api.session(request.cookies.get('cayo_session')?.value); }
 export async function handle(request: NextRequest, action: (user: any, body: any) => Promise<any>) {
  try {
