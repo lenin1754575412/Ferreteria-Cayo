@@ -13,6 +13,8 @@ async function database() {
 
   if (!initialized) {
     initialized = (async () => {
+      const ready = await sql`SELECT to_regclass('public.cayo_ai_quota') IS NOT NULL AS present`;
+      if (ready[0]?.present) return;
       try {
         await sql`
           CREATE TABLE IF NOT EXISTS public.cayo_ai_quota (
