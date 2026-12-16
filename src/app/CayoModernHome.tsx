@@ -169,7 +169,7 @@ export default function CayoModernHome({ products, allBrands }: {
           </div>
         </header>
 
-        <nav className={s.nav}>
+        <nav className={`${s.nav} cayo-nav-professional`}>
           <div className={s.navinner}>
             <div className={s.categoryMenu}>
               <button

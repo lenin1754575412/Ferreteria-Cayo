@@ -97,7 +97,7 @@ export default function CayoModernHeader() {
           </div>
         </header>
 
-        <nav className={s.nav}>
+        <nav className={`${s.nav} cayo-nav-professional`}>
           <div className={s.navinner}>
             <div className={s.categoryMenu}>
               <button

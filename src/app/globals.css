@@ -6591,3 +6591,80 @@ nextjs-portal {
 }
 
 /* FIN CAYO - Correccion visual del catalogo */
+
+
+/* CAYO NAV PROFESSIONAL */
+
+.cayo-nav-professional {
+    box-sizing: border-box;
+    align-items: center;
+}
+
+.cayo-nav-professional a,
+.cayo-nav-professional button {
+    transition: background-color .2s ease,
+                color .2s ease,
+                box-shadow .2s ease;
+}
+
+.cayo-nav-professional > a {
+    position: relative;
+    padding: 12px 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.cayo-nav-professional > a:hover,
+.cayo-nav-professional > a:focus-visible {
+    color: #ffbe00 !important;
+    background: rgba(255,190,0,.09);
+}
+
+.cayo-nav-professional > a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    border-radius: 5px;
+    background: #ffbe00;
+    transform: scaleX(0);
+    transition: transform .2s ease;
+}
+
+.cayo-nav-professional > a:hover::after,
+.cayo-nav-professional > a:focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (min-width: 1100px) {
+    .cayo-nav-professional {
+        max-width: 1440px;
+        margin-inline: auto;
+        justify-content: space-between;
+        gap: 16px;
+        padding-inline: 24px;
+    }
+}
+
+@media (max-width: 1099px) {
+    .cayo-nav-professional {
+        gap: 8px;
+    }
+
+    .cayo-nav-professional > a {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cayo-nav-professional a,
+    .cayo-nav-professional a::after,
+    .cayo-nav-professional button {
+        transition: none;
+    }
+}
+
+/* FIN CAYO NAV PROFESSIONAL */
