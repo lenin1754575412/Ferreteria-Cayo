@@ -6,7 +6,11 @@ export function trustedOrigin(request: NextRequest): boolean {
   if (site === "cross-site") return false;
 
   const origin = request.headers.get("origin");
-  const expected = request.nextUrl.origin;
+  // The Next.js URL can contain the listening address instead of the public host.
+  const host = request.headers.get("host");
+  const expected = host
+    ? `${request.nextUrl.protocol}//${host.toLowerCase()}`
+    : request.nextUrl.origin;
 
   if (origin !== null) {
     return origin === expected;
