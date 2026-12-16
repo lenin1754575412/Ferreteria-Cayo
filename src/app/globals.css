@@ -6971,3 +6971,72 @@ nextjs-portal {
 /* FIN CAYO DETAIL FINAL */
 
 .product-detail .spec-row[hidden] { display: none !important; }
+
+
+/* CAYO DETAIL COMPACT */
+
+.product-detail .product-detail-info a.btn-whatsapp,
+.product-detail .product-detail-info a.btn-whatsapp:hover,
+.product-detail .product-detail-info a.btn-whatsapp:visited,
+.product-detail .product-detail-info a.btn-whatsapp * {
+    color: #ffffff !important;
+}
+
+.product-detail .product-detail-info a.btn-whatsapp {
+    background: #128140 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.product-detail .product-detail-info a.btn-whatsapp:hover {
+    background: #0c6933 !important;
+}
+
+.product-detail {
+    gap: 28px !important;
+    padding: 24px 0 !important;
+}
+
+.product-detail-info > p {
+    margin: 10px 0 !important;
+    line-height: 1.6;
+}
+
+.product-detail-info h1 {
+    margin: 0 0 12px !important;
+}
+
+.product-detail-info .detail-price {
+    margin: 14px 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+}
+
+.product-detail-info .specs {
+    margin-top: 20px !important;
+    padding: 16px !important;
+}
+
+.product-detail + .section-head {
+    margin-top: 16px !important;
+    padding-top: 0 !important;
+}
+
+@media (max-width: 900px) {
+    .product-detail {
+        gap: 16px !important;
+        padding: 16px 0 !important;
+    }
+
+    .product-detail-image > img {
+        height: 280px !important;
+    }
+
+    .product-detail-info h1 {
+        font-size: 25px !important;
+    }
+}
+
+/* FIN CAYO DETAIL COMPACT */

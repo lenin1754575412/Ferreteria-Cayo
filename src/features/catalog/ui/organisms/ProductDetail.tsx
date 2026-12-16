@@ -25,7 +25,7 @@ export function ProductDetail({
 
   const message =
     encodeURIComponent(
-      `Hola Ferretería Cayo, quiero consultar por ${product.name}, SKU ${product.sku}`
+      `Hola Ferretería Cayo, quiero consultar por ${product.name}`
     );
 
   return (
