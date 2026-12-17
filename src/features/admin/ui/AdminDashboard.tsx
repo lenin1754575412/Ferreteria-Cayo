@@ -241,9 +241,7 @@ export default function AdminDashboard() {
           <Link href="/" className={styles.storeLink}>
             <Store size={17} /> <span>Ver tienda</span>
           </Link>
-          <span className={styles.avatar} title="Administrador">
-            <Settings size={20} />
-          </span>
+          <Link href="/cuenta" className={styles.avatar} title="Ajustes de cuenta" aria-label="Ajustes de cuenta"><Settings size={20} /></Link>
         </div>
       </header>
 
